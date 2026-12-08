@@ -1,0 +1,5 @@
+# Shell scripts and makefiles must stay LF: they are read by sh/make, not Windows apps.
+*.sh text eol=lf
+play.sh text eol=lf
+Makefile text eol=lf
+*.mk text eol=lf

@@ -1,0 +1,58 @@
+# COME5101 - Computer Graphics
+
+Basic 2D drawing toolkit in C: every shape is built from `set_pixel` calls, no
+built-in drawing functions.
+
+## Quick start
+
+```bash
+make                 # build every task
+make test            # run the tests, logs in <task>/output/
+make run             # run the demos, images in <task>/output/
+make check-rules     # verify no built-in line/circle/fill/text calls are used
+make clean           # remove build artifacts
+
+./play.sh            # build + run task 1 in one step
+./play.sh task2_ellipses
+```
+
+Builds with GCC from MSYS2 UCRT64 (`gcc`, `make`); headers are found through the
+per-task `include/` folders, so shared code is reused, never copied.
+
+## Layout
+
+```
+Makefile            root driver (make all | test | run | check-rules | clean)
+play.sh             build + run one task
+mk/common.mk        shared build rules used by every task Makefile
+scripts/            rule checker, contribution stats
+COLLABORATION.md    team charter: roster, branch naming, logs
+
+task1_styled_lines/ ... task6_plotter/
+  include/          public headers
+  src/              implementation
+  tests/            test program + reference images
+  output/           regenerated images and test logs
+  Makefile          include $(ROOT)/mk/common.mk
+  README.md         what the task does, results, viva questions
+```
+
+## Task status
+
+| Task | Folder | Status |
+|---|---|---|
+| 1 Styled lines (Bresenham) | `task1_styled_lines` | implemented, see [README](task1_styled_lines/README.md) |
+| 2 Ellipses | `task2_ellipses` | placeholder |
+| 3 Filling | `task3_filling` | placeholder |
+| 4 Transformations | `task4_transformations` | placeholder |
+| 5 Clipping | `task5_clipping` | placeholder |
+| 6 Plotter | `task6_plotter` | placeholder |
+
+A task is built once it is listed in `TASKS` in the root `Makefile` and has its
+own `Makefile` (copy `task1_styled_lines/Makefile` and change the task name).
+
+## Branches
+
+One branch per piece of work: `feature/task1_styled_lines`, `fix/task3_boundary_fill`,
+`docs/task6_plotter_readme`. Details and review rules live in
+[COLLABORATION.md](COLLABORATION.md).
