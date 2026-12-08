@@ -27,11 +27,16 @@ else
   EXE :=
 endif
 
+# Empty placeholder files are not compiled yet: ISO C rejects empty translation
+# units, so they would only add warnings. They join the build once they have code.
+SRC_DIRS  := $(ROOT)/common/src $(foreach d,$(TASKS),$(ROOT)/$(d)/src)
+EMPTY_SRC := $(shell find $(SRC_DIRS) -name '*.c' -size 0 2>/dev/null)
+
 # the shared module every task reuses
-COMMON_LIB := $(wildcard $(ROOT)/common/src/*.c)
+COMMON_LIB := $(filter-out $(EMPTY_SRC),$(wildcard $(ROOT)/common/src/*.c))
 
 # library sources of a task = everything in its src/
-lib_src = $(wildcard $(ROOT)/$(1)/src/*.c)
+lib_src = $(filter-out $(EMPTY_SRC),$(wildcard $(ROOT)/$(1)/src/*.c))
 T1_LIB := $(call lib_src,task1_styled_lines)
 T2_LIB := $(call lib_src,task2_ellipses)
 T3_LIB := $(call lib_src,task3_filling)

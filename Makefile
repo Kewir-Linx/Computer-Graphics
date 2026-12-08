@@ -1,7 +1,12 @@
 # COME5101 group project - root Makefile
 #
-# Add a task folder here once it has sources and a Makefile of its own.
-TASKS := task1_styled_lines
+# Every task folder is built by its own Makefile through mk/common.mk.
+TASKS := task1_styled_lines \
+         task2_ellipses \
+         task3_filling \
+         task4_transformations \
+         task5_clipping \
+         task6_plotter
 
 .DEFAULT_GOAL := all
 

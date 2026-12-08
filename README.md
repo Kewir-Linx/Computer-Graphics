@@ -44,14 +44,16 @@ task1_styled_lines/ ... task6_plotter/
 | Task | Folder | Status |
 |---|---|---|
 | 1 Styled lines (Bresenham) | `task1_styled_lines` | implemented, see [README](task1_styled_lines/README.md) |
-| 2 Ellipses | `task2_ellipses` | placeholder |
-| 3 Filling | `task3_filling` | placeholder |
-| 4 Transformations | `task4_transformations` | placeholder |
-| 5 Clipping | `task5_clipping` | placeholder |
-| 6 Plotter | `task6_plotter` | placeholder |
+| 2 Ellipses | `task2_ellipses` | wired in, algorithm not written yet |
+| 3 Filling | `task3_filling` | wired in, algorithm not written yet |
+| 4 Transformations | `task4_transformations` | wired in, algorithm not written yet |
+| 5 Clipping | `task5_clipping` | wired in, algorithm not written yet |
+| 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |
 
-A task is built once it is listed in `TASKS` in the root `Makefile` and has its
-own `Makefile` (copy `task1_styled_lines/Makefile` and change the task name).
+"Wired in" means the task has its own Makefile, builds through `mk/common.mk`,
+links the shared canvas and writes an image to its `output/` folder. Its
+`tests/test_taskN.c` still just draws a single pixel - replace it with the real
+algorithm, and add the code to `src/`.
 
 ## Branches
 
