@@ -37,6 +37,14 @@ Computer-Graphics/study/
 ├── play.sh                   build + run one task
 ├── mk/
 │   └── common.mk             shared build rules for every task
+├── common/                   shared module, compiled into every task
+│   ├── include/
+│   │   ├── canvas.h
+│   │   ├── colors.h
+│   │   └── common.h
+│   └── src/
+│       ├── canvas.c
+│       └── common.c
 ├── scripts/
 │   ├── check_forbidden_calls.sh
 │   └── contribution_stats.sh
@@ -44,13 +52,8 @@ Computer-Graphics/study/
 │
 └── task1_styled_lines/
     ├── include/
-    │   ├── canvas.h
-    │   ├── colors.h
-    │   ├── common.h
     │   └── lines.h
     ├── src/
-    │   ├── canvas.c
-    │   ├── common.c
     │   └── lines.c
     ├── tests/
     │   ├── test_task1.c
@@ -60,8 +63,10 @@ Computer-Graphics/study/
     └── README.md
 ```
 
-The other task folders (`task2_ellipses` … `task6_plotter`) use the same
-`include/ src/ tests/ output/` layout.
+The canvas, colours and shared helpers live in `common/` and are compiled into
+every task through `mk/common.mk`, so each task starts from the same drawing
+surface without copying code. The other task folders (`task2_ellipses` …
+`task6_plotter`) use the same `include/ src/ tests/ output/` layout.
 
 ## 5. Implementation Details
 
@@ -195,7 +200,7 @@ make check-rules           # verify no built-in drawing calls are used
 The equivalent manual command is:
 
 ```bash
-gcc -std=c11 -Wall -Wextra -pedantic -Iinclude tests/test_task1.c src/canvas.c src/lines.c -o task1.exe
+gcc -std=c11 -Wall -Wextra -pedantic -I../common/include -Iinclude tests/test_task1.c ../common/src/canvas.c src/lines.c -o task1.exe
 ```
 
 The program executes the test cases and saves the generated images in the configured output paths.

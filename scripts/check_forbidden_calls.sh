@@ -3,7 +3,7 @@
 # No built-in line, circle, fill or text calls anywhere in our code.
 cd "$(dirname "$0")/.." || exit 1
 BAD='\b(line|lineto|circle|ellipse|arc|rectangle|bar|bar3d|fillpoly|drawpoly|floodfill|setfillstyle|outtext|outtextxy|fillellipse|pieslice|sector|putimage)[[:space:]]*\('
-HITS=$(grep -rniE "$BAD" --include=*.c --include=*.h task*/src task*/include 2>/dev/null \
+HITS=$(grep -rniE "$BAD" --include=*.c --include=*.h common/src common/include task*/src task*/include 2>/dev/null \
     | grep -v '^[^:]*:[0-9]*:[[:space:]]*//' \
     | grep -vE '(draw_|fill_|set_|init_|save_|clear_)[A-Za-z_]*\(' \
     | grep -vE '^[^:]*:[0-9]*:[[:space:]]*(void|int|bool|float|double|static|Colour)[[:space:]]')

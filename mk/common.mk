@@ -6,8 +6,9 @@
 #   make run        run the program(s) and write images into output/
 #   make clean      remove build artifacts
 #
-# Headers are found in the task's own include/ and in every other task's include/,
-# so shared code (canvas, colours, ...) is reused, never copied.
+# Shared code (canvas, colours, ...) lives in common/ and is compiled into every
+# task through $(COMMON_LIB) - it is reused, never copied. Headers are found in
+# common/include and in every task's include/ folder.
 # ------------------------------------------------------------------------------
 .DEFAULT_GOAL := all
 
@@ -18,7 +19,7 @@ BUILD    := build
 LDLIBS   ?=
 
 TASKS    := task1_styled_lines task2_ellipses task3_filling task4_transformations task5_clipping task6_plotter
-INCLUDES := -Iinclude $(foreach d,$(TASKS),-I$(ROOT)/$(d)/include)
+INCLUDES := -I$(ROOT)/common/include -Iinclude $(foreach d,$(TASKS),-I$(ROOT)/$(d)/include)
 
 ifeq ($(OS),Windows_NT)
   EXE := .exe
@@ -26,7 +27,10 @@ else
   EXE :=
 endif
 
-# library sources of a task = everything in src/ (no *_main.c files yet)
+# the shared module every task reuses
+COMMON_LIB := $(wildcard $(ROOT)/common/src/*.c)
+
+# library sources of a task = everything in its src/
 lib_src = $(wildcard $(ROOT)/$(1)/src/*.c)
 T1_LIB := $(call lib_src,task1_styled_lines)
 T2_LIB := $(call lib_src,task2_ellipses)
@@ -37,7 +41,7 @@ T6_LIB := $(call lib_src,task6_plotter)
 
 obj = $(addprefix $(BUILD)/,$(notdir $(1:.c=.o)))
 
-vpath %.c src tests $(foreach d,$(TASKS),$(ROOT)/$(d)/src)
+vpath %.c src tests $(ROOT)/common/src $(foreach d,$(TASKS),$(ROOT)/$(d)/src)
 
 $(BUILD)/%.o: %.c | $(BUILD)
 	$(CC) $(CFLAGS) $(INCLUDES) -MMD -MP -c $< -o $@

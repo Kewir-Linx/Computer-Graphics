@@ -16,8 +16,8 @@ make clean           # remove build artifacts
 ./play.sh task2_ellipses
 ```
 
-Builds with GCC from MSYS2 UCRT64 (`gcc`, `make`); headers are found through the
-per-task `include/` folders, so shared code is reused, never copied.
+Builds with GCC from MSYS2 UCRT64 (`gcc`, `make`). Shared code lives in `common/`
+and every task compiles it through `mk/common.mk`, so nothing is copied between tasks.
 
 ## Layout
 
@@ -25,12 +25,14 @@ per-task `include/` folders, so shared code is reused, never copied.
 Makefile            root driver (make all | test | run | check-rules | clean)
 play.sh             build + run one task
 mk/common.mk        shared build rules used by every task Makefile
+common/include      canvas.h, colors.h, common.h - shared by every task
+common/src          canvas.c, common.c - compiled into every task
 scripts/            rule checker, contribution stats
 COLLABORATION.md    team charter: roster, branch naming, logs
 
 task1_styled_lines/ ... task6_plotter/
-  include/          public headers
-  src/              implementation
+  include/          the task's own headers
+  src/              the task's own implementation
   tests/            test program + reference images
   output/           regenerated images and test logs
   Makefile          include $(ROOT)/mk/common.mk

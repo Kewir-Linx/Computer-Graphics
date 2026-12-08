@@ -1,7 +1,7 @@
 ROOT := ..
 include $(ROOT)/mk/common.mk
 
-LIB   := $(T1_LIB)
+LIB   := $(COMMON_LIB) $(T1_LIB)
 TESTS := $(BUILD)/task1_tests$(EXE)
 
 all: $(TESTS)
