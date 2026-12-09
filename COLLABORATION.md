@@ -19,7 +19,7 @@
 ## 2. Task ownership & review rotation
 | Task | Folder | Owners | Reviewer (not an owner) | Status | PR link |
 |---|---|---|---|---|---|
-| 1 | `task1_styled_lines` | #1, #2 | #4 | ☐ | |
+| 1 | `task1_styled_lines` | #1, #2 | #4 | ✓ | |
 | 2 | `task2_ellipses` | #3 | #5 | ☐ | |
 | 3 | `task3_filling` | #4, #5 | #6 | ☐ | |
 | 4 | `task4_transformations` | #6, #7 | #8 | ☐ | |

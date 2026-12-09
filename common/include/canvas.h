@@ -19,4 +19,7 @@ void save_canvas(const char *filename);
 void save_canvas_bmp(const char *filename);
 void clear_canvas(Colour background);
 
+// Read-only access to the canvas pixels, row 0 at the top of the image.
+const Colour *canvas_pixels(void);
+
 #endif

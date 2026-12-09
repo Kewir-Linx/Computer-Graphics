@@ -23,6 +23,8 @@ INCLUDES := -I$(ROOT)/common/include -Iinclude $(foreach d,$(TASKS),-I$(ROOT)/$(
 
 ifeq ($(OS),Windows_NT)
   EXE := .exe
+  # the canvas viewer opens a Win32 window (common/src/viewer.c)
+  LDLIBS += -lgdi32 -luser32
 else
   EXE :=
 endif

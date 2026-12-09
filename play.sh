@@ -1,5 +1,5 @@
 #!/bin/sh
-# play.sh - build a task and run it, images end up in <task>/output/
+# play.sh - build a task and run it, results appear in a window
 #
 #   ./play.sh                          build + run task1_styled_lines
 #   ./play.sh task1_styled_lines       build + run that task
@@ -34,5 +34,4 @@ make -C "$TASK"
 echo "==> running $TASK"
 make -C "$TASK" run
 
-echo "==> done, see $TASK/output/"
-ls "$TASK/output"
+echo "==> done"
