@@ -12,7 +12,7 @@
 | 5 | <name> | <id> | @<user> | <mail> | Task 3 | | Patterns |
 | 6 | <name> | <id> | @<user> | <mail> | Task 4 | | Scene lead |
 | 7 | <name> | <id> | @<user> | <mail> | Task 4 | | Visuals |
-| 8 | <name> | <id> | @<user> | <mail> | Task 5 | | Clipping |
+| 8 | Darael Eri Gaddiel | Uba23E0226 | @daraeleri | daraeleri@gmail.com | Task 5 | | Clipping |
 | 9 | <name> | <id> | @<user> | <mail> | Task 5 | | Viewer |
 | 10 | <name> | <id> | @<user> | <mail> | Task 6 | | Plotter / Report |
 
@@ -23,7 +23,7 @@
 | 2 | `task2_ellipses` | #3 | #5 | ☐ | |
 | 3 | `task3_filling` | #4, #5 | #6 | ☐ | |
 | 4 | `task4_transformations` | #6, #7 | #8 | ☐ | |
-| 5 | `task5_clipping` | #8, #9 | #10 | ☐ | |
+| 5 | `task5_clipping` | #8, #9 | #10 | - | |
 | 6 | `task6_plotter` | #10 | #1 | ☐ | |
 
 ## 3. Git workflow
