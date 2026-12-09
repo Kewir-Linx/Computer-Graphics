@@ -25,6 +25,12 @@ void clear_canvas(Colour background)
     }
 }
 
+// Read-only access to the canvas pixels, row 0 at the top of the image
+const Colour *canvas_pixels(void)
+{
+    return &pixels[0][0];
+}
+
 // Draw one pixel at a given coordinate
 void set_pixel(int x, int y, Colour colour)
 {

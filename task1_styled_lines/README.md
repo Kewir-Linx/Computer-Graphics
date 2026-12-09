@@ -26,7 +26,7 @@ The main objectives of this task are to:
 - **Compiler:** GCC
 - **Development Environment:** Visual Studio Code
 - **Compiler Environment:** MSYS2 UCRT64
-- **Image Formats:** PPM and BMP
+- **Display:** Win32 window (shared viewer in `common/src/viewer.c`)
 
 ## 4. Project Structure
 
@@ -41,10 +41,12 @@ Computer-Graphics/study/
 │   ├── include/
 │   │   ├── canvas.h
 │   │   ├── colors.h
-│   │   └── common.h
+│   │   ├── common.h
+│   │   └── viewer.h
 │   └── src/
 │       ├── canvas.c
-│       └── common.c
+│       ├── common.c
+│       └── viewer.c
 ├── scripts/
 │   ├── check_forbidden_calls.sh
 │   └── contribution_stats.sh
@@ -79,8 +81,13 @@ Main functions:
 - `init_canvas()` – Initializes the canvas with a background colour.
 - `set_pixel()` – Sets the colour of an individual pixel.
 - `clear_canvas()` – Clears the canvas using a specified background colour.
-- `save_canvas()` – Saves the canvas in PPM format.
-- `save_canvas_bmp()` – Saves the canvas in BMP format.
+- `add_frame()` – Collects the current canvas as one frame of the viewer.
+- `show_frames()` – Opens one window with all collected frames (arrow keys or
+  a mouse click change the frame; Esc or the close button ends the program).
+
+`save_canvas()` and `save_canvas_bmp()` exist in the module, but the task
+programs no longer call them: running a task only displays the result and
+writes no images.
 
 The canvas uses integer coordinates. The y-axis increases upwards. A coordinate conversion is performed when storing pixels in the image array.
 
@@ -186,7 +193,7 @@ From this task folder:
 ```bash
 make          # build build/task1_tests.exe
 make test     # run the tests, log written to output/test_results.txt
-make run      # run the program, images written to output/
+make run      # run the program and show the results in a window
 ```
 
 From the repository root:
@@ -203,15 +210,14 @@ The equivalent manual command is:
 gcc -std=c11 -Wall -Wextra -pedantic -I../common/include -Iinclude tests/test_task1.c ../common/src/canvas.c src/lines.c -o task1.exe
 ```
 
-The program executes the test cases and saves the generated images in the configured output paths.
+The program executes the test cases and shows every result in one window at the end. Each test is a separate frame: use the arrow keys or a mouse click
+to move between frames, and close the window (or press Esc) to finish.
 
-## 8. Output Files
+## 8. Output Window
 
-The program generates PPM and BMP images for the different tests.
-
-BMP files can be opened using Microsoft Paint or another image viewer.
-
-PPM files are also retained as image output evidence.
+Running the task writes no image files. The eight test scenes are collected
+with `add_frame()` and displayed together by `show_frames()` in a single
+window, whose title shows the current frame number, title and total.
 
 ## 9. Conclusion
 

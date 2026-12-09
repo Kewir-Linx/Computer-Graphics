@@ -8,7 +8,7 @@ built-in drawing functions.
 ```bash
 make                 # build every task
 make test            # run the tests, logs in <task>/output/
-make run             # run the demos, images in <task>/output/
+make run             # run the demos, results shown in a window
 make check-rules     # verify no built-in line/circle/fill/text calls are used
 make clean           # remove build artifacts
 
@@ -25,8 +25,8 @@ and every task compiles it through `mk/common.mk`, so nothing is copied between 
 Makefile            root driver (make all | test | run | check-rules | clean)
 play.sh             build + run one task
 mk/common.mk        shared build rules used by every task Makefile
-common/include      canvas.h, colors.h, common.h - shared by every task
-common/src          canvas.c, common.c - compiled into every task
+common/include      canvas.h, colors.h, common.h, viewer.h - shared by every task
+common/src          canvas.c, common.c, viewer.c - compiled into every task
 scripts/            rule checker, contribution stats
 COLLABORATION.md    team charter: roster, branch naming, logs
 
@@ -51,9 +51,9 @@ task1_styled_lines/ ... task6_plotter/
 | 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |
 
 "Wired in" means the task has its own Makefile, builds through `mk/common.mk`,
-links the shared canvas and writes an image to its `output/` folder. Its
-`tests/test_taskN.c` still just draws a single pixel - replace it with the real
-algorithm, and add the code to `src/`.
+links the shared canvas and shows its result in a window (`common/src/viewer.c`).
+Its `tests/test_taskN.c` still just draws a single pixel - replace it with the
+real algorithm, and add the code to `src/`.
 
 ## Branches
 

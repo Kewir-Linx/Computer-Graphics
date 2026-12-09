@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include "canvas.h"
 #include "lines.h"
+#include "viewer.h"
 
 int main()
 {
@@ -22,8 +23,7 @@ int main()
     set_pixel(200, 200, blue);
     set_pixel(250, 250, green);
 
-    save_canvas("canvas_test.ppm");
-    save_canvas_bmp("canvas_test.bmp");
+    add_frame("Canvas and individual pixels");
 
     printf("\nCanvas and pixel test completed!\n");
 
@@ -36,8 +36,7 @@ int main()
 
     draw_bresenham(5, 5, 17, 12, black);
 
-    save_canvas("bresenham_required_test.ppm");
-    save_canvas_bmp("bresenham_required_test.bmp");
+    add_frame("Required Bresenham line (5,5) to (17,12)");
 
     printf("\nRequired Bresenham test completed!\n");
 
@@ -50,8 +49,7 @@ int main()
 
     draw_bresenham(5, 5, 12, 17, red);
 
-    save_canvas("y_major_test.ppm");
-    save_canvas_bmp("y_major_test.bmp");
+    add_frame("Y-major Bresenham line (5,5) to (12,17)");
 
     printf("\nY-major Bresenham test completed!\n");
 
@@ -70,8 +68,7 @@ int main()
     // Dotted line: 10000000
     draw_styled_line(50, 250, 550, 250, 0x80, blue);
 
-    save_canvas("line_styles.ppm");
-    save_canvas_bmp("line_styles.bmp");
+    add_frame("Solid, dashed and dotted lines");
 
     printf("\nStyled lines test completed!\n");
 
@@ -90,8 +87,7 @@ int main()
     // Width 7
     draw_thick_line(50, 250, 550, 350, 7, blue);
 
-    save_canvas("thick_lines.ppm");
-    save_canvas_bmp("thick_lines.bmp");
+    add_frame("Thick lines (width 1, 3 and 7)");
 
     printf("\nThick lines test completed!\n");
 
@@ -103,8 +99,7 @@ int main()
 
     draw_graph_paper(grey, black);
 
-    save_canvas("graph_paper.ppm");
-    save_canvas_bmp("graph_paper.bmp");
+    add_frame("Graph paper");
 
     printf("\nGraph paper test completed!\n");
 
@@ -130,8 +125,7 @@ int main()
     draw_bresenham(300, 300, 350, 150, blue);
     draw_bresenham(300, 300, 450, 250, green);
 
-    save_canvas("eight_octants.ppm");
-    save_canvas_bmp("eight_octants.bmp");
+    add_frame("All eight octants");
 
     printf("\nEight octants test completed!\n");
 
@@ -153,8 +147,7 @@ int main()
     // Zero-length line
     draw_bresenham(350, 200, 350, 200, green);
 
-    save_canvas("additional_tests.ppm");
-    save_canvas_bmp("additional_tests.bmp");
+    add_frame("Horizontal, vertical, reversed and zero-length lines");
 
     printf("\nAdditional robustness tests completed!\n");
 
@@ -165,6 +158,9 @@ int main()
     printf("\n====================================\n");
     printf("ALL GRAPHICS TESTS COMPLETED!\n");
     printf("====================================\n");
+
+    // Show every test result in one window (nothing is saved to disk).
+    show_frames("Task 1 - Styled lines");
 
     return 0;
 }

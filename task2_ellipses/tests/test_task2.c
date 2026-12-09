@@ -6,6 +6,7 @@
  */
 #include <stdio.h>
 #include "canvas.h"
+#include "viewer.h"
 
 int main(void)
 {
@@ -15,7 +16,8 @@ int main(void)
     init_canvas(white);
     set_pixel(WIDTH / 2, HEIGHT / 2, black);
 
-    save_canvas_bmp("task2_placeholder.bmp");
+    add_frame("Task 2 placeholder");
+    show_frames("Task 2 - Ellipses");
 
     printf("task2_ellipses: not implemented yet (placeholder build).\n");
     return 0;
