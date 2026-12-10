@@ -11,6 +11,19 @@ typedef struct Edge {
     struct Edge *next;  /* next edge in the same edge-table bucket */
 } Edge;
 
+static int colours_equal(Colour a, Colour b)
+{
+    return a.r == b.r && a.g == b.g && a.b == b.b;
+}
+
+/* Read a pixel back in the shared y-up system. canvas_pixels() keeps row 0
+ * at the top, so the y axis is flipped the same way set_pixel() flips it. */
+static Colour read_pixel(int x, int y)
+{
+    const Colour *pixels = canvas_pixels();
+    return pixels[(HEIGHT - 1 - y) * WIDTH + x];
+}
+
 /* Integer-only Bresenham line, used to outline polygons. The task forbids
  * built-in graphics calls, so every pixel is set through set_pixel(). */
 static void plot_line(int x0, int y0, int x1, int y1, Colour colour)
@@ -302,4 +315,116 @@ void fill_polygon_scanline(const Point *vertices, int count, Colour colour,
 
     free(active);
     free(edges);
+}
+
+/* True when (x, y) is on the canvas and not yet boundary or fill. */
+static int seed_is_open(int x, int y, Colour fill, Colour boundary)
+{
+    Colour here;
+
+    if (x < 0 || x >= WIDTH || y < 0 || y >= HEIGHT)
+    {
+        return 0;
+    }
+
+    here = read_pixel(x, y);
+    return !colours_equal(here, boundary) && !colours_equal(here, fill);
+}
+
+void seed_fill_span(int x, int y, Colour fill, Colour boundary)
+{
+    Point *stack;
+    int capacity = 1024;
+    int top = 0;
+
+    stack = malloc((size_t)capacity * sizeof(Point));
+
+    if (stack == NULL)
+    {
+        return;
+    }
+
+    stack[top].x = x;
+    stack[top].y = y;
+    top++;
+
+    while (top > 0)
+    {
+        Point seed;
+        int x_left;
+        int x_right;
+        int xi;
+        int ny;
+
+        top--;
+        seed = stack[top];
+
+        if (!seed_is_open(seed.x, seed.y, fill, boundary))
+        {
+            continue;
+        }
+
+        /* Grow the run as far as possible in both horizontal directions. */
+        x_left = seed.x;
+        while (seed_is_open(x_left - 1, seed.y, fill, boundary))
+        {
+            x_left--;
+        }
+
+        x_right = seed.x;
+        while (seed_is_open(x_right + 1, seed.y, fill, boundary))
+        {
+            x_right++;
+        }
+
+        for (xi = x_left; xi <= x_right; xi++)
+        {
+            set_pixel(xi, seed.y, fill);
+        }
+
+        /* Push one seed for each run on the lines above and below. */
+        for (ny = seed.y - 1; ny <= seed.y + 1; ny += 2)
+        {
+            xi = x_left;
+
+            while (xi <= x_right)
+            {
+                if (seed_is_open(xi, ny, fill, boundary))
+                {
+                    if (top == capacity)
+                    {
+                        int grown_capacity = capacity * 2;
+                        Point *grown = realloc(
+                            stack, (size_t)grown_capacity * sizeof(Point));
+
+                        if (grown == NULL)
+                        {
+                            free(stack);
+                            return;
+                        }
+
+                        stack = grown;
+                        capacity = grown_capacity;
+                    }
+
+                    stack[top].x = xi;
+                    stack[top].y = ny;
+                    top++;
+
+                    /* Skip the rest of this already-seeded run. */
+                    while (xi <= x_right &&
+                           seed_is_open(xi, ny, fill, boundary))
+                    {
+                        xi++;
+                    }
+                }
+                else
+                {
+                    xi++;
+                }
+            }
+        }
+    }
+
+    free(stack);
 }
