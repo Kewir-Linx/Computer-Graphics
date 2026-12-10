@@ -27,6 +27,7 @@ int main(void)
     Colour black = {0, 0, 0};
     Colour red = {220, 40, 40};
     Colour green = {0, 150, 0};
+    Colour blue = {40, 80, 220};
 
     Point star[5] = {
         {10 * SCALE, 0 * SCALE},
@@ -65,7 +66,34 @@ int main(void)
                : "EMPTY - FAIL");
     add_frame("Star: non-zero rule (filled centre)");
 
-    printf("Rendering 2 frames; close the window to finish.\n");
+    /* ---- Pattern fills chosen from the pixel position. ---- */
+    init_canvas(white);
+    fill_polygon_scanline(star, 5, red, FILL_NON_ZERO, PATTERN_CHECKER);
+    draw_polygon_outline(star, 5, black);
+    add_frame("Star: checkerboard pattern");
+
+    init_canvas(white);
+    fill_polygon_scanline(star, 5, blue, FILL_NON_ZERO, PATTERN_HATCH);
+    draw_polygon_outline(star, 5, black);
+    add_frame("Star: diagonal hatch pattern");
+
+    /* ---- Span-based seed fill inside a triangle boundary. ---- */
+    Point triangle[3] = {
+        {300, 100},
+        {200, 250},
+        {400, 250}
+    };
+
+    init_canvas(white);
+    draw_polygon_outline(triangle, 3, black);
+    seed_fill_span(300, 200, blue, black);
+    printf("Seed fill centre is %s (expected filled)\n",
+           colours_equal(read_pixel(300, 200), blue)
+               ? "FILLED - OK"
+               : "EMPTY - FAIL");
+    add_frame("Span-based seed fill");
+
+    printf("Rendering 5 frames; close the window to finish.\n");
     show_frames("Task 3 - Polygon filling");
 
     return 0;
