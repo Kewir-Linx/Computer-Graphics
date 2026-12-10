@@ -2,7 +2,12 @@ Task 3 - Polygon filling
 Star vertices scaled by 20
 Winding number at centre (200, 180) = 2 (expected 2)
 Even-odd  centre is EMPTY - OK (expected background)
+BMP image saved successfully: star_even_odd.bmp
 Non-zero centre is FILLED - OK (expected filled)
+BMP image saved successfully: star_nonzero.bmp
+BMP image saved successfully: star_checkerboard.bmp
+BMP image saved successfully: star_hatch.bmp
 Seed fill centre is FILLED - OK (expected filled)
+BMP image saved successfully: seed_fill.bmp
 Rendering 5 frames; close the window to finish.
 Viewer: graphical output needs Windows; nothing was written to disk.

@@ -174,14 +174,24 @@ make test   # run the tests, log in output/test_results.txt
 make run    # run the demo and show the results in a window
 ```
 
-The program collects five scenes with `add_frame()` and shows them together with
-`show_frames()`.
+The program saves each scene as a BMP and collects the five scenes with
+`add_frame()`, then shows them together with `show_frames()`.
 
-## 8. Output Window
+## 8. Output Images and Window
 
-Running the task writes no image files; the five test scenes are displayed in a
-single window. Arrow keys or a mouse click change the frame; Esc or the close
-button ends the program.
+`make run` and `make test` run the program from inside `output/`, so each scene
+is written there as a BMP:
+
+```text
+star_even_odd.bmp    star_nonzero.bmp    star_checkerboard.bmp
+star_hatch.bmp       seed_fill.bmp
+```
+
+The same five scenes are collected with `add_frame()` and displayed in a single
+window by `show_frames()`; arrow keys or a mouse click change the frame, and Esc
+or the close button ends the program. On systems without the Win32 viewer the
+window is skipped, but the BMP files are still written because the canvas saves
+itself in plain C.
 
 ## 9. Conclusion
 

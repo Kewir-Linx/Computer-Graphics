@@ -54,6 +54,7 @@ int main(void)
            colours_equal(read_pixel(centre_x, centre_y), white)
                ? "EMPTY - OK"
                : "FILLED - FAIL");
+    save_canvas_bmp("star_even_odd.bmp");
     add_frame("Star: even-odd rule (hollow centre)");
 
     /* ---- Non-zero rule: the central pentagon is filled. ---- */
@@ -64,17 +65,20 @@ int main(void)
            colours_equal(read_pixel(centre_x, centre_y), green)
                ? "FILLED - OK"
                : "EMPTY - FAIL");
+    save_canvas_bmp("star_nonzero.bmp");
     add_frame("Star: non-zero rule (filled centre)");
 
     /* ---- Pattern fills chosen from the pixel position. ---- */
     init_canvas(white);
     fill_polygon_scanline(star, 5, red, FILL_NON_ZERO, PATTERN_CHECKER);
     draw_polygon_outline(star, 5, black);
+    save_canvas_bmp("star_checkerboard.bmp");
     add_frame("Star: checkerboard pattern");
 
     init_canvas(white);
     fill_polygon_scanline(star, 5, blue, FILL_NON_ZERO, PATTERN_HATCH);
     draw_polygon_outline(star, 5, black);
+    save_canvas_bmp("star_hatch.bmp");
     add_frame("Star: diagonal hatch pattern");
 
     /* ---- Span-based seed fill inside a triangle boundary. ---- */
@@ -91,6 +95,7 @@ int main(void)
            colours_equal(read_pixel(300, 200), blue)
                ? "FILLED - OK"
                : "EMPTY - FAIL");
+    save_canvas_bmp("seed_fill.bmp");
     add_frame("Span-based seed fill");
 
     printf("Rendering 5 frames; close the window to finish.\n");
