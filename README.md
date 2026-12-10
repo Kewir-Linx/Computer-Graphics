@@ -44,16 +44,16 @@ task1_styled_lines/ ... task6_plotter/
 | Task | Folder | Status |
 |---|---|---|
 | 1 Styled lines (Bresenham) | `task1_styled_lines` | implemented, see [README](task1_styled_lines/README.md) |
-| 2 Ellipses | `task2_ellipses` | wired in, algorithm not written yet |
+| 2 Ellipses | `task2_ellipses` | midpoint ellipse implemented; atom demo awaits Task 4 matrices |
 | 3 Filling | `task3_filling` | wired in, algorithm not written yet |
 | 4 Transformations | `task4_transformations` | wired in, algorithm not written yet |
 | 5 Clipping | `task5_clipping` | wired in, algorithm not written yet |
 | 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |
 
-"Wired in" means the task has its own Makefile, builds through `mk/common.mk`,
-links the shared canvas and shows its result in a window (`common/src/viewer.c`).
-Its `tests/test_taskN.c` still just draws a single pixel - replace it with the
-real algorithm, and add the code to `src/`.
+Each task has its own Makefile and builds through `mk/common.mk`, linking the
+shared canvas and viewer. Task 2's midpoint ellipse algorithm and tests are
+implemented; its rotated atom demo depends on the Task 4 matrix module. Tasks 3
+through 6 still have placeholder test programs and need their algorithms added.
 
 ## Branches
 
