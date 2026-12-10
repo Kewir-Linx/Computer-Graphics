@@ -2,6 +2,15 @@
 
 #include "filling.h"
 
+/* One polygon edge as stored in the edge table and active edge table. */
+typedef struct Edge {
+    int y_max;          /* scan-line where the edge stops being active */
+    double x;           /* current intersection with the scan-line */
+    double dxdy;        /* 1 / slope, added to x for each scan-line */
+    int direction;      /* +1 if the edge points up, -1 if down */
+    struct Edge *next;  /* next edge in the same edge-table bucket */
+} Edge;
+
 /* Integer-only Bresenham line, used to outline polygons. The task forbids
  * built-in graphics calls, so every pixel is set through set_pixel(). */
 static void plot_line(int x0, int y0, int x1, int y1, Colour colour)
@@ -88,4 +97,191 @@ int winding_number_at(const Point *vertices, int count, int px, int py)
     }
 
     return winding;
+}
+
+/* Round a real intersection up/down to the pixel centres it covers. */
+static int ceil_to_int(double value)
+{
+    int truncated = (int)value;
+    return (value > (double)truncated) ? truncated + 1 : truncated;
+}
+
+static int floor_to_int(double value)
+{
+    int truncated = (int)value;
+    return (value < (double)truncated) ? truncated - 1 : truncated;
+}
+
+/* Fill the pixels between two intersections on one scan-line. */
+static void fill_span(int y, double left, double right, Colour colour,
+                      Pattern pattern)
+{
+    int x_start = ceil_to_int(left);
+    int x_end = floor_to_int(right);
+    int x;
+
+    (void)pattern;
+
+    for (x = x_start; x <= x_end; x++)
+    {
+        if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT)
+        {
+            set_pixel(x, y, colour);
+        }
+    }
+}
+
+void fill_polygon_scanline(const Point *vertices, int count, Colour colour,
+                           FillRule rule, Pattern pattern)
+{
+    Edge *edges;
+    Edge *edge_table[HEIGHT + 1];
+    Edge **active;
+    int edge_count = 0;
+    int active_count = 0;
+    int i;
+    int y;
+
+    if (vertices == NULL || count < 3)
+    {
+        return;
+    }
+
+    edges = malloc((size_t)count * sizeof(Edge));
+    active = malloc((size_t)count * sizeof(Edge *));
+
+    if (edges == NULL || active == NULL)
+    {
+        free(edges);
+        free(active);
+        return;
+    }
+
+    for (y = 0; y <= HEIGHT; y++)
+    {
+        edge_table[y] = NULL;
+    }
+
+    /* Build the edge table, one bucket per scan-line where an edge starts. */
+    for (i = 0; i < count; i++)
+    {
+        const Point *a = &vertices[i];
+        const Point *b = &vertices[(i + 1) % count];
+        int y_low;
+        int y_high;
+        double x_low;
+        double x_high;
+        double dxdy;
+        Edge *edge;
+
+        /* Horizontal edges never enter the tables. */
+        if (a->y == b->y)
+        {
+            continue;
+        }
+
+        if (a->y < b->y)
+        {
+            y_low = a->y;
+            x_low = a->x;
+            y_high = b->y;
+            x_high = b->x;
+        }
+        else
+        {
+            y_low = b->y;
+            x_low = b->x;
+            y_high = a->y;
+            x_high = a->x;
+        }
+
+        if (y_high <= 0 || y_low >= HEIGHT)
+        {
+            continue;
+        }
+
+        dxdy = (x_high - x_low) / (double)(y_high - y_low);
+
+        /* Clip the edge to the canvas height without changing its slope. */
+        if (y_low < 0)
+        {
+            x_low += (0 - y_low) * dxdy;
+            y_low = 0;
+        }
+
+        if (y_high > HEIGHT)
+        {
+            y_high = HEIGHT;
+        }
+
+        edge = &edges[edge_count++];
+        edge->y_max = y_high;
+        edge->x = x_low;
+        edge->dxdy = dxdy;
+        edge->direction = (b->y > a->y) ? 1 : -1;
+        edge->next = edge_table[y_low];
+        edge_table[y_low] = edge;
+    }
+
+    /* Sweep the scan-lines, maintaining the active edge table. */
+    for (y = 0; y < HEIGHT; y++)
+    {
+        int keep = 0;
+        int parity = 0;
+        int winding = 0;
+        Edge *edge;
+
+        /* Remove edges that end before this scan-line (y_max is exclusive). */
+        for (i = 0; i < active_count; i++)
+        {
+            if (active[i]->y_max > y)
+            {
+                active[keep++] = active[i];
+            }
+        }
+        active_count = keep;
+
+        /* Add the edges that begin on this scan-line. */
+        for (edge = edge_table[y]; edge != NULL; edge = edge->next)
+        {
+            active[active_count++] = edge;
+        }
+
+        /* Keep the active edges ordered by their intersection with x. */
+        for (i = 1; i < active_count; i++)
+        {
+            Edge *moving = active[i];
+            int j = i - 1;
+
+            while (j >= 0 && active[j]->x > moving->x)
+            {
+                active[j + 1] = active[j];
+                j--;
+            }
+            active[j + 1] = moving;
+        }
+
+        for (i = 0; i < active_count; i++)
+        {
+            parity ^= 1;
+            winding += active[i]->direction;
+
+            if (i + 1 < active_count)
+            {
+                int inside = (rule == FILL_EVEN_ODD) ? parity : (winding != 0);
+
+                if (inside)
+                {
+                    fill_span(y, active[i]->x, active[i + 1]->x, colour,
+                              pattern);
+                }
+            }
+
+            /* Advance the intersection to the next scan-line. */
+            active[i]->x += active[i]->dxdy;
+        }
+    }
+
+    free(active);
+    free(edges);
 }

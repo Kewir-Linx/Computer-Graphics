@@ -25,6 +25,10 @@ typedef enum {
 /* Draw the outline of a closed polygon using our own line routine. */
 void draw_polygon_outline(const Point *vertices, int count, Colour colour);
 
+/* Scan-line fill using an edge table and an active edge table. */
+void fill_polygon_scanline(const Point *vertices, int count, Colour colour,
+                           FillRule rule, Pattern pattern);
+
 /* Winding number of a closed polygon around the point (px, py). */
 int winding_number_at(const Point *vertices, int count, int px, int py);
 
