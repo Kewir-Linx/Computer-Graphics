@@ -98,11 +98,13 @@ Each owner explains their task to the group; record date and who asked questions
 | Task | Presenter | Date | Questions asked | Passed |
 |---|---|---|---|---|
 | 1 | | | | ☐ |
+| 3 | Khan Penn Promise | | | ☐ |
 
 ## 9. Contribution log
 Run `scripts/contribution_stats.sh` and paste output here, plus non-code work (report, testing, design).
 | Member | Commits | Lines +/- | Non-code contribution | Share % |
 |---|---|---|---|---|
+| Khan Penn Promise | 10 | +784 / -21 | Task 3 implementation, tests, write-up (README) and output images | |
 
 ## 10. Integrity statement
 We confirm that the graphics library was used only to set pixels, display and save images;
@@ -113,3 +115,4 @@ member can explain the code of their task.
 ## 11. Sign-off
 | Member | GitHub | Date | Signature |
 |---|---|---|---|
+| Khan Penn Promise | @KhanPromiseP | | |
