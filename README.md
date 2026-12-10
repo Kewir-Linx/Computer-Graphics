@@ -45,7 +45,7 @@ task1_styled_lines/ ... task6_plotter/
 |---|---|---|
 | 1 Styled lines (Bresenham) | `task1_styled_lines` | implemented, see [README](task1_styled_lines/README.md) |
 | 2 Ellipses | `task2_ellipses` | wired in, algorithm not written yet |
-| 3 Filling | `task3_filling` | wired in, algorithm not written yet |
+| 3 Filling | `task3_filling` | implemented, see [README](task3_filling/README.md) |
 | 4 Transformations | `task4_transformations` | wired in, algorithm not written yet |
 | 5 Clipping | `task5_clipping` | wired in, algorithm not written yet |
 | 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |

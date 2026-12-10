@@ -1,0 +1,8 @@
+Task 3 - Polygon filling
+Star vertices scaled by 20
+Winding number at centre (200, 180) = 2 (expected 2)
+Even-odd  centre is EMPTY - OK (expected background)
+Non-zero centre is FILLED - OK (expected filled)
+Seed fill centre is FILLED - OK (expected filled)
+Rendering 5 frames; close the window to finish.
+Viewer: graphical output needs Windows; nothing was written to disk.
