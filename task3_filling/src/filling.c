@@ -112,6 +112,25 @@ static int floor_to_int(double value)
     return (value < (double)truncated) ? truncated - 1 : truncated;
 }
 
+/* Decide whether the fill pattern paints the pixel (x, y). */
+static int pattern_is_on(int x, int y, Pattern pattern)
+{
+    switch (pattern)
+    {
+    case PATTERN_CHECKER:
+        /* Checkerboard: 4x4 squares, alternate colour. */
+        return (((x / 4) + (y / 4)) % 2) == 0;
+
+    case PATTERN_HATCH:
+        /* Diagonal hatch: four pixels on, four pixels off. */
+        return ((x + y) % 8) < 4;
+
+    case PATTERN_SOLID:
+    default:
+        return 1;
+    }
+}
+
 /* Fill the pixels between two intersections on one scan-line. */
 static void fill_span(int y, double left, double right, Colour colour,
                       Pattern pattern)
@@ -120,11 +139,10 @@ static void fill_span(int y, double left, double right, Colour colour,
     int x_end = floor_to_int(right);
     int x;
 
-    (void)pattern;
-
     for (x = x_start; x <= x_end; x++)
     {
-        if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT)
+        if (x >= 0 && x < WIDTH && y >= 0 && y < HEIGHT &&
+            pattern_is_on(x, y, pattern))
         {
             set_pixel(x, y, colour);
         }
