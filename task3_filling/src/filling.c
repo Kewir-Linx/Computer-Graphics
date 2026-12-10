@@ -262,7 +262,7 @@ void fill_polygon_scanline(const Point *vertices, int count, Colour colour,
         int winding = 0;
         Edge *edge;
 
-        /* Remove edges that end before this scan-line (y_max is exclusive). */
+        /* Drop edges that finish before this scanline: y_max is exclusive. */
         for (i = 0; i < active_count; i++)
         {
             if (active[i]->y_max > y)
