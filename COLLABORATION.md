@@ -8,7 +8,7 @@
 | 1 | <name> | <id> | @<user> | <mail> | Task 1 | Task 6 | Coordinator |
 | 2 | <name> | <id> | @<user> | <mail> | Task 1 | Docs | Docs lead |
 | 3 | <name> | <id> | @<user> | <mail> | Task 2 | Task 4 | Algorithms |
-| 4 | <name> | <id> | @<user> | <mail> | Task 3 | | Tester |
+| 4 | Khan Penn Promise | Uba23E0246 | @KhanPromiseP | khanpennpromise@gmail.com | Task 3 | | Tester |
 | 5 | <name> | <id> | @<user> | <mail> | Task 3 | | Patterns |
 | 6 | <name> | <id> | @<user> | <mail> | Task 4 | | Scene lead |
 | 7 | <name> | <id> | @<user> | <mail> | Task 4 | | Visuals |
