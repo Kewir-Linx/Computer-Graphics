@@ -1,0 +1,2 @@
+Viewer: graphical output needs Windows; nothing was written to disk.
+task5_clipping: not implemented yet (placeholder build).
