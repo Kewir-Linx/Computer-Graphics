@@ -8,7 +8,7 @@
 | 1 | <name> | <id> | @<user> | <mail> | Task 1 | Task 6 | Coordinator |
 | 2 | <name> | <id> | @<user> | <mail> | Task 1 | Docs | Docs lead |
 | 3 | <name> | <id> | @<user> | <mail> | Task 2 | Task 4 | Algorithms |
-| 4 | <name> | <id> | @<user> | <mail> | Task 3 | | Tester |
+| 4 | Khan Penn Promise | Uba23E0246 | @KhanPromiseP | khanpennpromise@gmail.com | Task 3 | | Tester |
 | 5 | <name> | <id> | @<user> | <mail> | Task 3 | | Patterns |
 | 6 | <name> | <id> | @<user> | <mail> | Task 4 | | Scene lead |
 | 7 | <name> | <id> | @<user> | <mail> | Task 4 | | Visuals |
@@ -98,11 +98,13 @@ Each owner explains their task to the group; record date and who asked questions
 | Task | Presenter | Date | Questions asked | Passed |
 |---|---|---|---|---|
 | 1 | | | | ☐ |
+| 3 | Khan Penn Promise | | | ☐ |
 
 ## 9. Contribution log
 Run `scripts/contribution_stats.sh` and paste output here, plus non-code work (report, testing, design).
 | Member | Commits | Lines +/- | Non-code contribution | Share % |
 |---|---|---|---|---|
+| Khan Penn Promise | 10 | +784 / -21 | Task 3 implementation, tests, write-up (README) and output images | |
 
 ## 10. Integrity statement
 We confirm that the graphics library was used only to set pixels, display and save images;
@@ -113,3 +115,4 @@ member can explain the code of their task.
 ## 11. Sign-off
 | Member | GitHub | Date | Signature |
 |---|---|---|---|
+| Khan Penn Promise | @KhanPromiseP | | |
