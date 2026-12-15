@@ -44,16 +44,15 @@ task1_styled_lines/ ... task6_plotter/
 | Task | Folder | Status |
 |---|---|---|
 | 1 Styled lines (Bresenham) | `task1_styled_lines` | implemented, see [README](task1_styled_lines/README.md) |
-| 2 Ellipses | `task2_ellipses` | midpoint ellipse implemented; atom demo awaits Task 4 matrices |
+| 2 Ellipses | `task2_ellipses` | implemented, see [README](task2_ellipses/README.md) |
 | 3 Filling | `task3_filling` | implemented, see [README](task3_filling/README.md) |
 | 4 Transformations | `task4_transformations` | wired in, algorithm not written yet |
 | 5 Clipping | `task5_clipping` | wired in, algorithm not written yet |
 | 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |
 
 Each task has its own Makefile and builds through `mk/common.mk`, linking the
-shared canvas and viewer. Task 2's midpoint ellipse algorithm and tests are
-implemented; its rotated atom demo depends on the Task 4 matrix module. Tasks 4
-through 6 still have placeholder test programs and need their algorithms added.
+shared canvas and viewer. Tasks 1 through 3 are implemented; Tasks 4 through 6
+still have placeholder test programs and need their algorithms added.
 
 ## Branches
 
