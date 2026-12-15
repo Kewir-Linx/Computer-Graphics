@@ -1,0 +1,44 @@
+Task 4 - Transformations
+PASS: reflection matrix and assignment point test
+PASS: translation, rotation, scaling, multiplication, and shear
+PASS: composite inverse order and singular matrix rejection
+PASS: hierarchical solar system frame 0
+BMP image saved successfully: solar_system_00.bmp
+BMP image saved successfully: solar_system_01.bmp
+BMP image saved successfully: solar_system_02.bmp
+BMP image saved successfully: solar_system_03.bmp
+BMP image saved successfully: solar_system_04.bmp
+BMP image saved successfully: solar_system_05.bmp
+BMP image saved successfully: solar_system_06.bmp
+BMP image saved successfully: solar_system_07.bmp
+BMP image saved successfully: solar_system_08.bmp
+BMP image saved successfully: solar_system_09.bmp
+BMP image saved successfully: solar_system_10.bmp
+BMP image saved successfully: solar_system_11.bmp
+BMP image saved successfully: solar_system_12.bmp
+BMP image saved successfully: solar_system_13.bmp
+BMP image saved successfully: solar_system_14.bmp
+BMP image saved successfully: solar_system_15.bmp
+BMP image saved successfully: solar_system_16.bmp
+BMP image saved successfully: solar_system_17.bmp
+BMP image saved successfully: solar_system_18.bmp
+BMP image saved successfully: solar_system_19.bmp
+BMP image saved successfully: solar_system_20.bmp
+BMP image saved successfully: solar_system_21.bmp
+BMP image saved successfully: solar_system_22.bmp
+BMP image saved successfully: solar_system_23.bmp
+BMP image saved successfully: solar_system_24.bmp
+BMP image saved successfully: solar_system_25.bmp
+BMP image saved successfully: solar_system_26.bmp
+BMP image saved successfully: solar_system_27.bmp
+BMP image saved successfully: solar_system_28.bmp
+BMP image saved successfully: solar_system_29.bmp
+BMP image saved successfully: solar_system_30.bmp
+BMP image saved successfully: solar_system_31.bmp
+BMP image saved successfully: solar_system_32.bmp
+BMP image saved successfully: solar_system_33.bmp
+BMP image saved successfully: solar_system_34.bmp
+BMP image saved successfully: solar_system_35.bmp
+Tests passed: 4/4
+Rendered 36 animation frames.
+Showing 36 frame(s). Arrow keys or a mouse click change the frame; close the window (or press Esc) to continue.
