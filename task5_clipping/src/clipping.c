@@ -1,24 +1,22 @@
 #include "clipping.h"
 #include <math.h>
+#include <stdio.h>
 
-enum {
-    OUT_INSIDE = 0,
-    OUT_LEFT   = 1,
-    OUT_RIGHT  = 2,
-    OUT_BOTTOM = 4,
-    OUT_TOP    = 8
-};
+int clip_region_code(ClipRect r, double x, double y)
+{
+    int code = CLIP_INSIDE;
+    if (x < r.xmin)      code |= CLIP_LEFT;
+    else if (x > r.xmax) code |= CLIP_RIGHT;
+
+    if (y < r.ymin)      code |= CLIP_BOTTOM;
+    else if (y > r.ymax) code |= CLIP_TOP;
+
+    return code;
+}
 
 static int compute_outcode(ClipRect r, double x, double y)
 {
-    int code = OUT_INSIDE;
-    if (x < r.xmin)      code |= OUT_LEFT;
-    else if (x > r.xmax) code |= OUT_RIGHT;
-
-    if (y < r.ymin)      code |= OUT_BOTTOM;
-    else if (y > r.ymax) code |= OUT_TOP;
-
-    return code;
+    return clip_region_code(r, x, y);
 }
 
 int cohen_sutherland_clip(ClipRect rect,
@@ -44,19 +42,19 @@ int cohen_sutherland_clip(ClipRect rect,
         double x = 0.0;
         double y = 0.0;
 
-        if (out_pick & OUT_TOP) {
+        if (out_pick & CLIP_TOP) {
             if (fabs(*y1 - *y0) < 1e-12) return 0;
             x = *x0 + (*x1 - *x0) * (rect.ymax - *y0) / (*y1 - *y0);
             y = rect.ymax;
-        } else if (out_pick & OUT_BOTTOM) {
+        } else if (out_pick & CLIP_BOTTOM) {
             if (fabs(*y1 - *y0) < 1e-12) return 0;
             x = *x0 + (*x1 - *x0) * (rect.ymin - *y0) / (*y1 - *y0);
             y = rect.ymin;
-        } else if (out_pick & OUT_RIGHT) {
+        } else if (out_pick & CLIP_RIGHT) {
             if (fabs(*x1 - *x0) < 1e-12) return 0;
             y = *y0 + (*y1 - *y0) * (rect.xmax - *x0) / (*x1 - *x0);
             x = rect.xmax;
-        } else if (out_pick & OUT_LEFT) {
+        } else if (out_pick & CLIP_LEFT) {
             if (fabs(*x1 - *x0) < 1e-12) return 0;
             y = *y0 + (*y1 - *y0) * (rect.xmin - *x0) / (*x1 - *x0);
             x = rect.xmin;
@@ -72,6 +70,50 @@ int cohen_sutherland_clip(ClipRect rect,
             out1 = compute_outcode(rect, *x1, *y1);
         }
     }
+}
+
+int clip_point(ClipRect rect, double *x, double *y)
+{
+    if (!x || !y || rect.xmin > rect.xmax || rect.ymin > rect.ymax) {
+        return 0;
+    }
+
+    return (clip_region_code(rect, *x, *y) == CLIP_INSIDE) ? 1 : 0;
+}
+
+ClipPoint window_to_viewport(ClipRect window, ClipRect viewport,
+                             double wx, double wy)
+{
+    ClipPoint out = {0.0, 0.0};
+    double w_width = window.xmax - window.xmin;
+    double w_height = window.ymax - window.ymin;
+
+    if (fabs(w_width) < 1e-12 || fabs(w_height) < 1e-12) {
+        return out;
+    }
+
+    out.x = viewport.xmin +
+            (wx - window.xmin) * (viewport.xmax - viewport.xmin) / w_width;
+    out.y = viewport.ymin +
+            (wy - window.ymin) * (viewport.ymax - viewport.ymin) / w_height;
+    return out;
+}
+
+int clip_line_to_viewport(ClipRect window, ClipRect viewport,
+                          double *x0, double *y0,
+                          double *x1, double *y1)
+{
+    if (!cohen_sutherland_clip(window, x0, y0, x1, y1)) {
+        return 0;
+    }
+
+    ClipPoint p0 = window_to_viewport(window, viewport, *x0, *y0);
+    ClipPoint p1 = window_to_viewport(window, viewport, *x1, *y1);
+    *x0 = p0.x;
+    *y0 = p0.y;
+    *x1 = p1.x;
+    *y1 = p1.y;
+    return 1;
 }
 
 typedef enum {
@@ -154,9 +196,19 @@ static size_t clip_against_edge(ClipRect r,
     return out_count;
 }
 
-size_t sutherland_hodgman_clip(ClipRect rect,
-                               const ClipPoint *in_poly, size_t in_count,
-                               ClipPoint *out_poly, size_t max_out)
+static void print_stage(const char *edge_name, const ClipPoint *poly, size_t count)
+{
+    printf("  after %s edge (%zu vertices):", edge_name, count);
+    for (size_t i = 0; i < count; ++i) {
+        printf(" (%.2f, %.2f)", poly[i].x, poly[i].y);
+    }
+    printf("\n");
+}
+
+static size_t clip_polygon(ClipRect rect,
+                           const ClipPoint *in_poly, size_t in_count,
+                           ClipPoint *out_poly, size_t max_out,
+                           int trace)
 {
     if (!in_poly || !out_poly || in_count < 3 || max_out < 3 ||
         rect.xmin > rect.xmax || rect.ymin > rect.ymax) {
@@ -168,14 +220,32 @@ size_t sutherland_hodgman_clip(ClipRect rect,
     size_t cap = (max_out < 128) ? max_out : 128;
 
     size_t n = clip_against_edge(rect, in_poly, in_count, buf_a, cap, EDGE_LEFT);
+    if (trace) print_stage("left", buf_a, n);
     if (n == 0) return 0;
 
     n = clip_against_edge(rect, buf_a, n, buf_b, cap, EDGE_RIGHT);
+    if (trace) print_stage("right", buf_b, n);
     if (n == 0) return 0;
 
     n = clip_against_edge(rect, buf_b, n, buf_a, cap, EDGE_BOTTOM);
+    if (trace) print_stage("bottom", buf_a, n);
     if (n == 0) return 0;
 
     n = clip_against_edge(rect, buf_a, n, out_poly, max_out, EDGE_TOP);
+    if (trace) print_stage("top", out_poly, n);
     return n;
+}
+
+size_t sutherland_hodgman_clip(ClipRect rect,
+                               const ClipPoint *in_poly, size_t in_count,
+                               ClipPoint *out_poly, size_t max_out)
+{
+    return clip_polygon(rect, in_poly, in_count, out_poly, max_out, 0);
+}
+
+size_t sutherland_hodgman_clip_trace(ClipRect rect,
+                                     const ClipPoint *in_poly, size_t in_count,
+                                     ClipPoint *out_poly, size_t max_out)
+{
+    return clip_polygon(rect, in_poly, in_count, out_poly, max_out, 1);
 }
