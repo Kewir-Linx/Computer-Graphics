@@ -47,7 +47,7 @@ task1_styled_lines/ ... task6_plotter/
 | 2 Ellipses | `task2_ellipses` | wired in, algorithm not written yet |
 | 3 Filling | `task3_filling` | wired in, algorithm not written yet |
 | 4 Transformations | `task4_transformations` | wired in, algorithm not written yet |
-| 5 Clipping | `task5_clipping` | wired in, algorithm not written yet |
+| 5 Clipping | `task5_clipping` | implemented (Cohen-Sutherland, Sutherland-Hodgman, point clipping, viewports) |
 | 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |
 
 "Wired in" means the task has its own Makefile, builds through `mk/common.mk`,

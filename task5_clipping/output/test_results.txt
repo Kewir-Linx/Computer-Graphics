@@ -1,0 +1,115 @@
+====================================
+TASK 5 - CLIPPING AND VIEWPORTS
+====================================
+
+Clip window: xmin=10.00 ymin=10.00 xmax=30.00 ymax=25.00
+
+--- Cohen-Sutherland line clipping ---
+Segment (5.00, 15.00) - (35.00, 30.00)
+  region codes: 0001 and 1010
+  clipped to (10.00, 17.50) - (25.00, 25.00)
+
+Segment (0.00, 0.00) - (8.00, 30.00)
+  region codes: 0101 and 1001
+  AND = 0001 -> trivially rejected
+
+--- Sutherland-Hodgman polygon clipping ---
+  input triangle (3 vertices): (15.00, 5.00) (35.00, 20.00) (20.00, 30.00)
+  after left edge (3 vertices): (15.00, 5.00) (35.00, 20.00) (20.00, 30.00)
+  after right edge (4 vertices): (15.00, 5.00) (30.00, 16.25) (30.00, 23.33) (20.00, 30.00)
+  after bottom edge (5 vertices): (16.00, 10.00) (21.67, 10.00) (30.00, 16.25) (30.00, 23.33) (20.00, 30.00)
+  after top edge (6 vertices): (19.00, 25.00) (16.00, 10.00) (21.67, 10.00) (30.00, 16.25) (30.00, 23.33) (27.50, 25.00)
+  clipped polygon (6 vertices): (19.00, 25.00) (16.00, 10.00) (21.67, 10.00) (30.00, 16.25) (30.00, 23.33) (27.50, 25.00)
+
+--- Point clipping for markers ---
+Marker (15.00, 15.00): inside -> keep
+Marker (20.00, 17.50): inside -> keep
+Marker (30.00, 25.00): inside -> keep
+Marker (10.00, 10.00): inside -> keep
+Marker (5.00, 15.00): outside -> reject
+Marker (35.00, 30.00): outside -> reject
+Marker (20.00, 30.00): outside -> reject
+Marker (20.00, 5.00): outside -> reject
+
+--- Window-to-viewport transformation ---
+Window (10.00, 10.00)-(30.00, 25.00) -> viewport (0.00, 0.00)-(400.00, 300.00)
+  (10.00, 10.00) -> (0.00, 0.00)
+  (20.00, 17.50) -> (200.00, 150.00)
+  (30.00, 25.00) -> (400.00, 300.00)
+
+--- Two viewports ---
+Left: overview of the whole scene. Right: zoomed window.
+Use the arrow keys on the last frame to move the zoom window.
+Zoom window starts at x in [25.0, 75.0], y in [50.0, 150.0]
+
+====================================
+ALL CLIPPING TESTS COMPLETED!
+====================================
+Showing 4 frame(s). Arrow keys or a mouse click change the frame; close the window (or press Esc) to continue.
+Zoom window: x in [30.0, 80.0], y in [50.0, 150.0]
+Zoom window: x in [35.0, 85.0], y in [50.0, 150.0]
+Zoom window: x in [40.0, 90.0], y in [50.0, 150.0]
+Zoom window: x in [45.0, 95.0], y in [50.0, 150.0]
+Zoom window: x in [50.0, 100.0], y in [50.0, 150.0]
+Zoom window: x in [50.0, 100.0], y in [50.0, 150.0]
+Zoom window: x in [50.0, 100.0], y in [50.0, 150.0]
+Zoom window: x in [45.0, 95.0], y in [50.0, 150.0]
+Zoom window: x in [40.0, 90.0], y in [50.0, 150.0]
+Zoom window: x in [35.0, 85.0], y in [50.0, 150.0]
+Zoom window: x in [30.0, 80.0], y in [50.0, 150.0]
+Zoom window: x in [25.0, 75.0], y in [50.0, 150.0]
+Zoom window: x in [20.0, 70.0], y in [50.0, 150.0]
+Zoom window: x in [15.0, 65.0], y in [50.0, 150.0]
+Zoom window: x in [10.0, 60.0], y in [50.0, 150.0]
+Zoom window: x in [5.0, 55.0], y in [50.0, 150.0]
+Zoom window: x in [0.0, 50.0], y in [50.0, 150.0]
+Zoom window: x in [0.0, 50.0], y in [50.0, 150.0]
+Zoom window: x in [0.0, 50.0], y in [55.0, 155.0]
+Zoom window: x in [0.0, 50.0], y in [60.0, 160.0]
+Zoom window: x in [0.0, 50.0], y in [65.0, 165.0]
+Zoom window: x in [0.0, 50.0], y in [70.0, 170.0]
+Zoom window: x in [0.0, 50.0], y in [75.0, 175.0]
+Zoom window: x in [0.0, 50.0], y in [80.0, 180.0]
+Zoom window: x in [0.0, 50.0], y in [85.0, 185.0]
+Zoom window: x in [0.0, 50.0], y in [90.0, 190.0]
+Zoom window: x in [0.0, 50.0], y in [95.0, 195.0]
+Zoom window: x in [0.0, 50.0], y in [100.0, 200.0]
+Zoom window: x in [5.0, 55.0], y in [100.0, 200.0]
+Zoom window: x in [10.0, 60.0], y in [100.0, 200.0]
+Zoom window: x in [15.0, 65.0], y in [100.0, 200.0]
+Zoom window: x in [20.0, 70.0], y in [100.0, 200.0]
+Zoom window: x in [25.0, 75.0], y in [100.0, 200.0]
+Zoom window: x in [30.0, 80.0], y in [100.0, 200.0]
+Zoom window: x in [35.0, 85.0], y in [100.0, 200.0]
+Zoom window: x in [40.0, 90.0], y in [100.0, 200.0]
+Zoom window: x in [40.0, 90.0], y in [95.0, 195.0]
+Zoom window: x in [40.0, 90.0], y in [90.0, 190.0]
+Zoom window: x in [40.0, 90.0], y in [85.0, 185.0]
+Zoom window: x in [40.0, 90.0], y in [80.0, 180.0]
+Zoom window: x in [40.0, 90.0], y in [75.0, 175.0]
+Zoom window: x in [40.0, 90.0], y in [70.0, 170.0]
+Zoom window: x in [40.0, 90.0], y in [65.0, 165.0]
+Zoom window: x in [40.0, 90.0], y in [60.0, 160.0]
+Zoom window: x in [40.0, 90.0], y in [55.0, 155.0]
+Zoom window: x in [40.0, 90.0], y in [50.0, 150.0]
+Zoom window: x in [35.0, 85.0], y in [50.0, 150.0]
+Zoom window: x in [30.0, 80.0], y in [50.0, 150.0]
+Zoom window: x in [25.0, 75.0], y in [50.0, 150.0]
+Zoom window: x in [25.0, 75.0], y in [45.0, 145.0]
+Zoom window: x in [25.0, 75.0], y in [40.0, 140.0]
+Zoom window: x in [25.0, 75.0], y in [35.0, 135.0]
+Zoom window: x in [25.0, 75.0], y in [30.0, 130.0]
+Zoom window: x in [25.0, 75.0], y in [25.0, 125.0]
+Zoom window: x in [25.0, 75.0], y in [20.0, 120.0]
+Zoom window: x in [25.0, 75.0], y in [15.0, 115.0]
+Zoom window: x in [25.0, 75.0], y in [10.0, 110.0]
+Zoom window: x in [25.0, 75.0], y in [5.0, 105.0]
+Zoom window: x in [25.0, 75.0], y in [0.0, 100.0]
+Zoom window: x in [25.0, 75.0], y in [0.0, 100.0]
+Zoom window: x in [25.0, 75.0], y in [0.0, 100.0]
+Zoom window: x in [25.0, 75.0], y in [5.0, 105.0]
+Zoom window: x in [25.0, 75.0], y in [10.0, 110.0]
+Zoom window: x in [25.0, 75.0], y in [15.0, 115.0]
+Zoom window: x in [25.0, 75.0], y in [20.0, 120.0]
+Zoom window: x in [25.0, 75.0], y in [25.0, 125.0]
+Zoom window: x in [25.0, 75.0], y in [30.0, 130.0]
