@@ -13,8 +13,9 @@
 | 6 | <name> | <id> | @<user> | <mail> | Task 4 | | Scene lead |
 | 7 | <name> | <id> | @<user> | <mail> | Task 4 | | Visuals |
 | 8 | Darael Eri Gaddiel | Uba23E0226 | @daraeleri | daraeleri@gmail.com | Task 5 | | Clipping |
-| 9 | <name> | <id> | @<user> | <mail> | Task 5 | | Viewer |
-| 10 | <name> | <id> | @<user> | <mail> | Task 6 | | Plotter / Report |
+| 9 | Mfonfu Wesley Bikoma | Uba23E0265 | @mfonfuwesley | mfonfuwesley@gmail.com | Task 5 | | Clipping |
+| 10 | <name> | <id> | @<user> | <mail> | Task 5 | | Viewer |
+| 11 | <name> | <id> | @<user> | <mail> | Task 6 | | Plotter / Report |
 
 ## 2. Task ownership & review rotation
 | Task | Folder | Owners | Reviewer (not an owner) | Status | PR link |

@@ -46,13 +46,13 @@ task1_styled_lines/ ... task6_plotter/
 | 1 Styled lines (Bresenham) | `task1_styled_lines` | implemented, see [README](task1_styled_lines/README.md) |
 | 2 Ellipses | `task2_ellipses` | implemented, see [README](task2_ellipses/README.md) |
 | 3 Filling | `task3_filling` | implemented, see [README](task3_filling/README.md) |
-| 4 Transformations | `task4_transformations` | wired in, algorithm not written yet |
-| 5 Clipping | `task5_clipping` | wired in, algorithm not written yet |
-| 6 Plotter | `task6_plotter` | wired in, algorithm not written yet |
+| 4 Transformations | `task4_transformations` | implemented (matrices, reflection, solar system) |
+| 5 Clipping | `task5_clipping` | implemented (Cohen-Sutherland, Sutherland-Hodgman, point clipping, viewports) |
+| 6 Plotter | `task6_plotter` | implemented (rainfall bar/line chart, legend, BMP output) |
 
 Each task has its own Makefile and builds through `mk/common.mk`, linking the
-shared canvas and viewer. Tasks 1 through 3 are implemented; Tasks 4 through 6
-still have placeholder test programs and need their algorithms added.
+shared canvas and viewer. All six tasks are implemented and have test
+programs; `make test` runs them and writes logs under each task's `output/`.
 
 ## Branches
 

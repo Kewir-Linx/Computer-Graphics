@@ -45,20 +45,6 @@ void draw_bresenham(
             x += sx;
             p += 2 * dy;
         }
-
-        for (int i = 0; i <= dx; i++)
-        {
-            set_pixel(x, y, colour);
-
-            if (p >= 0)
-            {
-                y += sy;
-                p -= 2 * dx;
-            }
-
-            x += sx;
-            p += 2 * dy;
-        }
     }
 
     // Y-major line

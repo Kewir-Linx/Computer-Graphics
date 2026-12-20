@@ -23,6 +23,14 @@ static int current_frame = 0;
 static HWND viewer_window = NULL;
 static char window_title[128] = "Canvas";
 static unsigned char *render_buffer = NULL;
+static ViewerKeyHandler key_handler = NULL;
+static int interactive_frame = -1;
+
+void set_frame_key_handler(ViewerKeyHandler handler)
+{
+    key_handler = handler;
+    interactive_frame = (frame_count > 0) ? frame_count - 1 : -1;
+}
 
 void add_frame(const char *title)
 {
@@ -157,6 +165,21 @@ static LRESULT CALLBACK window_proc(HWND hwnd, UINT message,
         {
             DestroyWindow(hwnd);
         }
+        else if (key_handler != NULL && current_frame == interactive_frame &&
+                 (wparam == VK_LEFT || wparam == VK_RIGHT ||
+                  wparam == VK_UP || wparam == VK_DOWN))
+        {
+            int key = VIEWER_KEY_LEFT;
+
+            if (wparam == VK_RIGHT) key = VIEWER_KEY_RIGHT;
+            else if (wparam == VK_UP) key = VIEWER_KEY_UP;
+            else if (wparam == VK_DOWN) key = VIEWER_KEY_DOWN;
+
+            key_handler(key);
+            memcpy(frames[interactive_frame].pixels, canvas_pixels(),
+                   (size_t)WIDTH * HEIGHT * sizeof(Colour));
+            update_window();
+        }
         else if (wparam == VK_LEFT || wparam == VK_UP || wparam == VK_PRIOR)
         {
             previous_frame();
@@ -265,6 +288,8 @@ void show_frames(const char *title)
     frames = NULL;
     frame_count = 0;
     frame_capacity = 0;
+    key_handler = NULL;
+    interactive_frame = -1;
 }
 
 #else /* not Windows */
@@ -272,6 +297,11 @@ void show_frames(const char *title)
 void add_frame(const char *title)
 {
     (void)title;
+}
+
+void set_frame_key_handler(ViewerKeyHandler handler)
+{
+    (void)handler;
 }
 
 void show_frames(const char *title)

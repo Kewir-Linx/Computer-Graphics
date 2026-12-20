@@ -40,9 +40,9 @@ Each frame uses a sun-centred transform. The planet transform is
 on a unit circle, transformed into an ellipse, then filled and outlined using
 Task 3. Task 1 draws the dashed orbit paths.
 
-Task 2's ellipse header and implementation are currently empty, so this demo
-uses polygonal ellipses locally rather than calling a not-yet-available midpoint
-ellipse function. The Task 2 files are not changed by this task.
+The bodies are built as polygonal ellipses from 64 transformed points and
+then filled and outlined with Task 3, so the demo does not depend on Task 2's
+midpoint ellipse routine.
 
 ## Tests and running
 

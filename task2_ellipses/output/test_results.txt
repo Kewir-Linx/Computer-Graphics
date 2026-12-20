@@ -8,3 +8,4 @@ Equal-radii circle test: PASS
 Zero-radius tests: PASS
 Rotated ellipse test: PASS
 Atom scene test: PASS
+Showing 4 frame(s). Arrow keys or a mouse click change the frame; close the window (or press Esc) to continue.
