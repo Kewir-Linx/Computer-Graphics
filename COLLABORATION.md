@@ -3,19 +3,19 @@
 > Fill every `<...>`. Keep this file current: it is evidence of fair contribution.
 
 ## 1. Team roster
-| # | Full name | Matricule | GitHub | Email | Primary task | Secondary task | Role |
-|---|---|---|---|---|---|---|---|
-| 1 | <name> | <id> | @<user> | <mail> | Task 1 | Task 6 | Coordinator |
-| 2 | <name> | <id> | @<user> | <mail> | Task 1 | Docs | Docs lead |
-| 3 | <name> | <id> | @<user> | <mail> | Task 2 | Task 4 | Algorithms |
-| 4 | Khan Penn Promise | Uba23E0246 | @KhanPromiseP | khanpennpromise@gmail.com | Task 3 | | Tester |
-| 5 | <name> | <id> | @<user> | <mail> | Task 3 | | Patterns |
-| 6 | <name> | <id> | @<user> | <mail> | Task 4 | | Scene lead |
-| 7 | <name> | <id> | @<user> | <mail> | Task 4 | | Visuals |
-| 8 | Darael Eri Gaddiel | Uba23E0226 | @daraeleri | daraeleri@gmail.com | Task 5 | | Clipping |
-| 9 | Mfonfu Wesley Bikoma | Uba23E0265 | @mfonfuwesley | mfonfuwesley@gmail.com | Task 5 | | Clipping |
-| 10 | <name> | <id> | @<user> | <mail> | Task 5 | | Viewer |
-| 11 | <name> | <id> | @<user> | <mail> | Task 6 | | Plotter / Report |
+| # | Full name | Matricule | GitHub | Primary task | Secondary task | Role |
+|---|---|---|---|---|---|---|
+| 1 | Fombang Shneider | UBa23E236 | @<user> | Task 1 | Task 6 | Coordinator |
+| 2 | Kewir Jewel Dzesinyuy | UBa25E055 | @Kewir-Linux | Task 1 | Docs | Docs lead |
+| 3 | Jick Gilddy Clinton | UBa23E0243 | @CJ-Codes77 | Task 2 | Task 4 | Algorithms |
+| 4 | Khan Penn Promise | Uba23E0246 | @KhanPromiseP | Task 3 | | Tester |
+| 5 |  | <id> | @<user> | Task 3 | | Patterns |
+| 6 | <name> | <id> | @<user> | Task 4 | | Scene lead |
+| 7 | <name> | <id> | @<user> | Task 4 | | Visuals |
+| 8 | Darael Eri Gaddiel | Uba23E0226 | @daraeleri | Task 5 | | Clipping |
+| 9 | Mfonfu Wesley Bikoma | Uba23E0265 | @mfonfuwesley | Task 5 | | Clipping |
+| 10 | <name> | <id> | @<user> | Task 5 | | Viewer |
+| 11 | Helga Nchefee Fuambu | UBa23E0242 | @fuambu | Task 6 | | Plotter / Report |
 
 ## 2. Task ownership & review rotation
 | Task | Folder | Owners | Reviewer (not an owner) | Status | PR link |
