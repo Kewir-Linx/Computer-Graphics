@@ -3,7 +3,7 @@
 ## 1. Project Overview
 It focuses on developing a basic 2D line-drawing toolkit in C using pixel-level operations.
 
-The implementation uses Bresenham's Line Drawing Algorithm to draw lines efficiently using integer arithmetic. It also supports different line styles, thick lines and graph paper generation.
+The implementation uses the Digital Differential Analyser (DDA) and Bresenham's Line Drawing Algorithm to draw lines in all eight octants. Lines are drawn on a pixel grid that covers the whole screen, where each grid cell is one logical pixel. It also supports different line styles, thick lines and graph paper generation.
 
 All drawing operations are performed manually by setting individual pixels on a shared canvas.
 
@@ -14,7 +14,9 @@ The main objectives of this task are to:
 - Develop a shared canvas module.
 - Implement a pixel-setting function.
 - Apply a coordinate system where the y-coordinate increases upwards.
+- Implement the DDA line algorithm for all eight octants.
 - Implement Bresenham's Line Drawing Algorithm for all eight octants.
+- Draw a pixel grid over the whole screen so each drawn pixel is one cell.
 - Draw solid, dashed and dotted lines using repeating 8-bit patterns.
 - Implement thick lines.
 - Generate graph paper with dotted grid lines and thick coordinate axes.
@@ -91,17 +93,26 @@ writes no images.
 
 The canvas uses integer coordinates. The y-axis increases upwards. A coordinate conversion is performed when storing pixels in the image array.
 
-### 5.2 Bresenham's Line Drawing Algorithm
+### 5.2 DDA and Bresenham Line Drawing Algorithms
 
-Bresenham's algorithm is used to draw straight lines between two points using integer arithmetic.
+Both algorithms draw straight lines between two points and handle all eight octants.
 
-The implementation:
+**DDA (`draw_dda`)**
+
+- Calculates `dx`, `dy` and `steps = max(|dx|, |dy|)`.
+- Steps along the major axis and adds the slope `dx/steps` or `dy/steps` each step.
+- Rounds each `(x, y)` to the nearest pixel with exact integer arithmetic.
+- Plots the required pixels using `set_pixel()`.
+
+**Bresenham (`draw_bresenham`)**
 
 - Calculates the horizontal and vertical differences.
 - Determines the direction of movement along both axes.
 - Identifies whether the line is x-major or y-major.
 - Uses a decision parameter to determine when to move along the minor axis.
 - Handles all eight octants.
+- Prints the decision-parameter table for the line.
+- Normalises the endpoint order so the same pixels are chosen whichever endpoint is given first. Exact half-pixel ties round toward +infinity, the same rule as DDA, so both algorithms draw identical pixels.
 - Plots the required pixels using `set_pixel()`.
 
 ### 5.3 Styled Lines
@@ -138,6 +149,15 @@ Its features include:
 - A horizontal x-axis with a thickness of 3 pixels.
 - A vertical y-axis with a thickness of 3 pixels.
 
+### 5.6 Pixel Grid
+
+The pixel grid makes every logical pixel visible as one cell so the lines can be checked by eye.
+
+- `draw_pixel_grid()` draws grid lines over the whole screen and axes through the origin.
+- Logical pixel `(0,0)` is the cell just above and to the right of the screen centre. The tests use a cell size of 10 pixels, which gives a 60 by 60 pixel grid.
+- `draw_grid_pixel()` fills one cell, leaving the left and bottom border free so grid lines stay visible.
+- `draw_dda_grid()` and `draw_bresenham_grid()` run the same algorithms in logical pixel coordinates and fill each pixel cell they visit.
+
 ## 6. Testing and Verification
 
 The implementation was tested using separate test cases.
@@ -145,8 +165,10 @@ The implementation was tested using separate test cases.
 | Test | Description | Expected result |
 |---|---|---|
 | Canvas test | Draw individual pixels | Pixels appear at specified coordinates |
-| Required Bresenham test | Draw line from (5,5) to (17,12) | Correct pixels and decision parameters |
-| Y-major test | Draw line from (5,5) to (12,17) | Correct y-major line |
+| Required Bresenham test | Draw line from (5,5) to (17,12) on the pixel grid | Correct 13 cells and decision parameters |
+| DDA line test | Draw line from (5,5) to (17,12) on the pixel grid | Same 13 cells as Bresenham |
+| DDA/Bresenham match test | 16 lines: eight octants, x-major, y-major, reversed, horizontal, vertical, zero-length | Both draw identical pixels |
+| Y-major test | Draw line from (5,5) to (12,17) on the pixel grid | Correct y-major line |
 | Styled lines test | Draw solid, dashed and dotted lines | Three visibly different line styles |
 | Thick lines test | Draw lines with widths 1, 3 and 7 | Lines have the specified thickness |
 | Eight octants test | Draw lines in all eight octants | Correct line directions and slopes |
@@ -184,6 +206,8 @@ The following additional cases were also tested:
 
 All four cases produced the expected results.
 
+DDA is checked against Bresenham on 16 lines, including all eight octants, reversed endpoints and zero-length lines. Both algorithms produce the same pixels on every line, and the required test lines are checked cell by cell on the pixel grid.
+
 ## 7. Compilation and Execution
 
 The project is built with `make` (GCC from MSYS2 UCRT64).
@@ -212,6 +236,7 @@ gcc -std=c11 -Wall -Wextra -pedantic -I../common/include -Iinclude tests/test_ta
 
 The program executes the test cases and shows every result in one window at the end. Each test is a separate frame: use the arrow keys or a mouse click
 to move between frames, and close the window (or press Esc) to finish.
+Pass `--no-viewer` to `task1_tests.exe` to run the checks without opening the window.
 
 ## 8. Output Window
 
@@ -221,8 +246,8 @@ window, whose title shows the current frame number, title and total.
 
 ## 9. Conclusion
 
-Task 1 successfully implements a basic 2D line-drawing toolkit in C. The implementation includes a shared canvas module, Bresenham's Line Drawing Algorithm, styled lines, thick lines and graph paper generation.
+Task 1 successfully implements a basic 2D line-drawing toolkit in C. The implementation includes a shared canvas module, the DDA and Bresenham line algorithms, a pixel grid, styled lines, thick lines and graph paper generation.
 
-Testing was performed on the required line, both major-axis cases, all eight octants and additional edge cases.
+Testing was performed on the required line for both algorithms, both major-axis cases, all eight octants, reversed endpoints and additional edge cases.
 
 This implementation provides a foundation that can be integrated with the other modules of the group's Computer Graphics project.
