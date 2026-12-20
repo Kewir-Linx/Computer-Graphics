@@ -1,10 +1,9 @@
-#include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include "canvas.h"
 #include "ellipse.h"
-#include "transformation.h"
+#include "lines.h"
 #include "viewer.h"
 
 typedef struct
@@ -12,6 +11,16 @@ typedef struct
     int x;
     int y;
 } PixelPoint;
+
+static const int GRID_CELL = 20;
+
+static const Colour white = {255, 255, 255};
+static const Colour black = {0, 0, 0};
+static const Colour red = {255, 0, 0};
+static const Colour blue = {0, 0, 255};
+static const Colour green = {0, 150, 0};
+static const Colour grid_colour = {210, 210, 210};
+static const Colour axis_colour = {120, 120, 120};
 
 static int colours_match(Colour a, Colour b)
 {
@@ -30,14 +39,22 @@ static int pixel_is(int x, int y, Colour expected)
     return colours_match(pixels[screen_y * WIDTH + x], expected);
 }
 
-static int is_expected_ellipse_pixel(
-    int x,
-    int y,
-    const PixelPoint *points,
-    int point_count
-)
+// Check the centre pixel of one logical pixel cell on the grid.
+static int grid_pixel_is(int pixel_x, int pixel_y, int cell_size, Colour expected)
 {
-    for (int i = 0; i < point_count; i++)
+    int x = WIDTH / 2 + pixel_x * cell_size + cell_size / 2;
+    int y = HEIGHT / 2 + pixel_y * cell_size + cell_size / 2;
+    return pixel_is(x, y, expected);
+}
+
+static void draw_grid_background(int cell_size)
+{
+    draw_pixel_grid(cell_size, grid_colour, axis_colour);
+}
+
+static int is_expected_point(int x, int y, const PixelPoint *points, int count)
+{
+    for (int i = 0; i < count; i++)
     {
         if (points[i].x == x && points[i].y == y)
         {
@@ -47,35 +64,10 @@ static int is_expected_ellipse_pixel(
     return 0;
 }
 
-static int rotated_tip_drawn(
-    int centre_x,
-    int centre_y,
-    double local_x,
-    double local_y,
-    double angle_degrees,
-    Colour expected
-)
+static int test_assignment_ellipse_grid(Colour background)
 {
-    double radians = angle_degrees * (acos(-1.0) / 180.0);
-    Matrix3 transform = matrix_multiply(
-        matrix_translation((double)centre_x, (double)centre_y),
-        matrix_rotation(radians)
-    );
-    Point2D src = {local_x, local_y};
-    Point2D dst;
-
-    if (!matrix_apply(transform, src, &dst))
-    {
-        return 0;
-    }
-
-    return pixel_is((int)lround(dst.x), (int)lround(dst.y), expected);
-}
-
-static int test_assignment_ellipse(Colour background, Colour outline)
-{
-    const int centre_x = 100;
-    const int centre_y = 100;
+    const int centre_x = 0;
+    const int centre_y = 0;
     const int radius_x = 8;
     const int radius_y = 6;
     const int p1_unscaled =
@@ -92,8 +84,9 @@ static int test_assignment_ellipse(Colour background, Colour outline)
     int passed = 1;
 
     clear_canvas(background);
-    draw_midpoint_ellipse(
-        centre_x, centre_y, radius_x, radius_y, outline
+    draw_grid_background(GRID_CELL);
+    draw_midpoint_ellipse_grid(
+        centre_x, centre_y, radius_x, radius_y, GRID_CELL, black
     );
 
     printf("Assignment case rx=%d, ry=%d: p1 = %d\n",
@@ -105,10 +98,10 @@ static int test_assignment_ellipse(Colour background, Colour outline)
         {
             int should_be_drawn =
                 abs(x) <= radius_x && abs(y) <= radius_y
-                && is_expected_ellipse_pixel(
-                    abs(x), abs(y), expected, expected_count
-                );
-            if (pixel_is(centre_x + x, centre_y + y, outline) != should_be_drawn)
+                && is_expected_point(abs(x), abs(y), expected, expected_count);
+            if (grid_pixel_is(
+                    centre_x + x, centre_y + y, GRID_CELL, black)
+                != should_be_drawn)
             {
                 passed = 0;
             }
@@ -116,11 +109,158 @@ static int test_assignment_ellipse(Colour background, Colour outline)
     }
 
     save_canvas_bmp("midpoint_ellipse_8x6.bmp");
-    add_frame("Midpoint ellipse: radii 8 and 6");
+    add_frame("Midpoint ellipse rx=8, ry=6 on pixel grid");
     return passed;
 }
 
-static int test_circle_case(Colour background, Colour outline)
+static int test_circle_grid(Colour background)
+{
+    const int centre_x = 0;
+    const int centre_y = 0;
+    const int radius = 10;
+    int passed = 1;
+
+    clear_canvas(background);
+    draw_grid_background(GRID_CELL);
+
+    // Radii first, outline second, so the outline stays on top at the tips.
+    draw_ellipse_radii_grid(
+        centre_x, centre_y, radius, radius, GRID_CELL, red
+    );
+    draw_midpoint_circle_grid(
+        centre_x, centre_y, radius, GRID_CELL, blue
+    );
+
+    for (int y = -radius - 1; y <= radius + 1; y++)
+    {
+        for (int x = -radius - 1; x <= radius + 1; x++)
+        {
+            int drawn = grid_pixel_is(
+                centre_x + x, centre_y + y, GRID_CELL, blue
+            );
+
+            if (abs(x) > radius || abs(y) > radius)
+            {
+                if (drawn)
+                {
+                    passed = 0;
+                }
+                continue;
+            }
+
+            if (drawn != grid_pixel_is(
+                    centre_x - x, centre_y + y, GRID_CELL, blue)
+                || drawn != grid_pixel_is(
+                    centre_x + x, centre_y - y, GRID_CELL, blue)
+                || drawn != grid_pixel_is(
+                    centre_x - x, centre_y - y, GRID_CELL, blue)
+                || drawn != grid_pixel_is(
+                    centre_x + y, centre_y + x, GRID_CELL, blue)
+                || drawn != grid_pixel_is(
+                    centre_x - y, centre_y + x, GRID_CELL, blue)
+                || drawn != grid_pixel_is(
+                    centre_x + y, centre_y - x, GRID_CELL, blue)
+                || drawn != grid_pixel_is(
+                    centre_x - y, centre_y - x, GRID_CELL, blue))
+            {
+                passed = 0;
+            }
+        }
+    }
+
+    if (!grid_pixel_is(centre_x + radius, centre_y, GRID_CELL, blue)
+        || !grid_pixel_is(centre_x - radius, centre_y, GRID_CELL, blue)
+        || !grid_pixel_is(centre_x, centre_y + radius, GRID_CELL, blue)
+        || !grid_pixel_is(centre_x, centre_y - radius, GRID_CELL, blue))
+    {
+        passed = 0;
+    }
+
+    // Radii: the centre and the inside of both axes are red.
+    if (!grid_pixel_is(centre_x, centre_y, GRID_CELL, red)
+        || !grid_pixel_is(centre_x + radius / 2, centre_y, GRID_CELL, red)
+        || !grid_pixel_is(centre_x - radius / 2, centre_y, GRID_CELL, red)
+        || !grid_pixel_is(centre_x, centre_y + radius / 2, GRID_CELL, red)
+        || !grid_pixel_is(centre_x, centre_y - radius / 2, GRID_CELL, red))
+    {
+        passed = 0;
+    }
+
+    save_canvas_bmp("circle_with_radii.bmp");
+    add_frame("Midpoint circle radius 10 with radii on pixel grid");
+    return passed;
+}
+
+static int test_ellipse_grid(Colour background)
+{
+    const int centre_x = 0;
+    const int centre_y = 0;
+    const int radius_x = 12;
+    const int radius_y = 7;
+    int passed = 1;
+
+    clear_canvas(background);
+    draw_grid_background(GRID_CELL);
+
+    draw_ellipse_radii_grid(
+        centre_x, centre_y, radius_x, radius_y, GRID_CELL, red
+    );
+    draw_midpoint_ellipse_grid(
+        centre_x, centre_y, radius_x, radius_y, GRID_CELL, green
+    );
+
+    for (int y = -radius_y - 1; y <= radius_y + 1; y++)
+    {
+        for (int x = -radius_x - 1; x <= radius_x + 1; x++)
+        {
+            int drawn = grid_pixel_is(
+                centre_x + x, centre_y + y, GRID_CELL, green
+            );
+
+            if (abs(x) > radius_x || abs(y) > radius_y)
+            {
+                if (drawn)
+                {
+                    passed = 0;
+                }
+                continue;
+            }
+
+            if (drawn != grid_pixel_is(
+                    centre_x - x, centre_y + y, GRID_CELL, green)
+                || drawn != grid_pixel_is(
+                    centre_x + x, centre_y - y, GRID_CELL, green)
+                || drawn != grid_pixel_is(
+                    centre_x - x, centre_y - y, GRID_CELL, green))
+            {
+                passed = 0;
+            }
+        }
+    }
+
+    if (!grid_pixel_is(centre_x + radius_x, centre_y, GRID_CELL, green)
+        || !grid_pixel_is(centre_x - radius_x, centre_y, GRID_CELL, green)
+        || !grid_pixel_is(centre_x, centre_y + radius_y, GRID_CELL, green)
+        || !grid_pixel_is(centre_x, centre_y - radius_y, GRID_CELL, green))
+    {
+        passed = 0;
+    }
+
+    if (!grid_pixel_is(centre_x, centre_y, GRID_CELL, red)
+        || !grid_pixel_is(centre_x + radius_x / 2, centre_y, GRID_CELL, red)
+        || !grid_pixel_is(centre_x - radius_x / 2, centre_y, GRID_CELL, red)
+        || !grid_pixel_is(centre_x, centre_y + radius_y / 2, GRID_CELL, red)
+        || !grid_pixel_is(centre_x, centre_y - radius_y / 2, GRID_CELL, red))
+    {
+        passed = 0;
+    }
+
+    save_canvas_bmp("ellipse_with_radii.bmp");
+    add_frame("Midpoint ellipse rx=12, ry=7 with radii on pixel grid");
+    return passed;
+}
+
+static int test_equal_radii_ellipse(Colour background, Colour outline)
 {
     const int centre_x = 300;
     const int centre_y = 300;
@@ -163,7 +303,103 @@ static int test_circle_case(Colour background, Colour outline)
     }
 
     save_canvas_bmp("circle_special_case.bmp");
-    add_frame("Circle special case: equal radii");
+    add_frame("Equal-radii ellipse: circle radius 30");
+    return passed;
+}
+
+static int test_midpoint_circle_raw(Colour background, Colour outline)
+{
+    const int centre_x = 300;
+    const int centre_y = 300;
+    const int radius = 30;
+    int passed = 1;
+
+    clear_canvas(background);
+    draw_midpoint_circle(centre_x, centre_y, radius, outline);
+
+    for (int y = -radius - 1; y <= radius + 1; y++)
+    {
+        for (int x = -radius - 1; x <= radius + 1; x++)
+        {
+            int drawn = pixel_is(centre_x + x, centre_y + y, outline);
+            if (abs(x) > radius || abs(y) > radius)
+            {
+                if (drawn)
+                {
+                    passed = 0;
+                }
+                continue;
+            }
+
+            if (drawn != pixel_is(centre_x - x, centre_y + y, outline)
+                || drawn != pixel_is(centre_x + x, centre_y - y, outline)
+                || drawn != pixel_is(centre_x - x, centre_y - y, outline)
+                || drawn != pixel_is(centre_x + y, centre_y + x, outline)
+                || drawn != pixel_is(centre_x - y, centre_y + x, outline)
+                || drawn != pixel_is(centre_x + y, centre_y - x, outline)
+                || drawn != pixel_is(centre_x - y, centre_y - x, outline))
+            {
+                passed = 0;
+            }
+        }
+    }
+
+    if (!pixel_is(centre_x + radius, centre_y, outline)
+        || !pixel_is(centre_x - radius, centre_y, outline)
+        || !pixel_is(centre_x, centre_y + radius, outline)
+        || !pixel_is(centre_x, centre_y - radius, outline)
+        || pixel_is(centre_x, centre_y, outline))
+    {
+        passed = 0;
+    }
+
+    add_frame("Midpoint circle radius 30");
+    return passed;
+}
+
+static int test_raw_radii(Colour background, Colour radii_colour, Colour fill)
+{
+    const int centre_x = 300;
+    const int centre_y = 300;
+    const int radius_x = 60;
+    const int radius_y = 40;
+    int passed = 1;
+
+    clear_canvas(background);
+    draw_ellipse_radii(
+        centre_x, centre_y, radius_x, radius_y, radii_colour
+    );
+    draw_midpoint_ellipse(
+        centre_x, centre_y, radius_x, radius_y, fill
+    );
+
+    // Radii inside the ellipse.
+    for (int x = -radius_x + 1; x <= radius_x - 1; x++)
+    {
+        if (!pixel_is(centre_x + x, centre_y, radii_colour))
+        {
+            passed = 0;
+        }
+    }
+
+    for (int y = -radius_y + 1; y <= radius_y - 1; y++)
+    {
+        if (!pixel_is(centre_x, centre_y + y, radii_colour))
+        {
+            passed = 0;
+        }
+    }
+
+    // Outline tips drawn after the radii stay on the outline colour.
+    if (!pixel_is(centre_x + radius_x, centre_y, fill)
+        || !pixel_is(centre_x - radius_x, centre_y, fill)
+        || !pixel_is(centre_x, centre_y + radius_y, fill)
+        || !pixel_is(centre_x, centre_y - radius_y, fill))
+    {
+        passed = 0;
+    }
+
+    add_frame("Ellipse rx=60, ry=40 with radii");
     return passed;
 }
 
@@ -176,6 +412,7 @@ static int test_zero_radius_cases(Colour background, Colour outline)
     clear_canvas(background);
     draw_midpoint_ellipse(centre_x, centre_y, 4, 0, outline);
     draw_midpoint_ellipse(centre_x, centre_y + 20, 0, 4, outline);
+    draw_midpoint_circle(centre_x, centre_y + 40, 0, outline);
 
     for (int offset = -5; offset <= 5; offset++)
     {
@@ -190,129 +427,91 @@ static int test_zero_radius_cases(Colour background, Colour outline)
         }
     }
 
+    if (!pixel_is(centre_x, centre_y + 40, outline))
+    {
+        passed = 0;
+    }
+
     save_canvas_bmp("zero_radius_ellipses.bmp");
     add_frame("Degenerate ellipses: zero radius");
     return passed;
 }
 
-static int test_rotated_ellipse(Colour background, Colour outline)
+static int test_negative_radii_ignored(Colour background)
 {
-    const int centre_x = 300;
-    const int centre_y = 300;
-    const int rx = 80;
-    const int ry = 30;
+    const Colour outline = {0, 0, 0};
+    const Colour radii_colour = {255, 0, 0};
     int passed = 1;
 
     clear_canvas(background);
-    draw_rotated_ellipse(centre_x, centre_y, rx, ry, 90.0, outline);
+    draw_midpoint_ellipse(300, 300, -4, 5, outline);
+    draw_midpoint_ellipse(300, 300, 4, -5, outline);
+    draw_midpoint_circle(300, 300, -10, outline);
+    draw_ellipse_radii(300, 300, -4, 5, radii_colour);
 
-    if (!pixel_is(centre_x, centre_y + rx, outline)
-        || !pixel_is(centre_x, centre_y - rx, outline)
-        || !pixel_is(centre_x + ry, centre_y, outline)
-        || !pixel_is(centre_x - ry, centre_y, outline)
-        || pixel_is(centre_x + rx, centre_y, outline)
-        || pixel_is(centre_x, centre_y, outline))
+    const Colour *pixels = canvas_pixels();
+    for (int i = 0; i < WIDTH * HEIGHT; i++)
     {
-        passed = 0;
-    }
-
-    clear_canvas(background);
-    draw_rotated_ellipse(centre_x, centre_y, rx, ry, 0.0, outline);
-    if (!pixel_is(centre_x + rx, centre_y, outline)
-        || !pixel_is(centre_x - rx, centre_y, outline)
-        || !pixel_is(centre_x, centre_y + ry, outline)
-        || !pixel_is(centre_x, centre_y - ry, outline))
-    {
-        passed = 0;
-    }
-
-    return passed;
-}
-
-static int test_atom_scene(Colour background)
-{
-    const int centre_x = 300;
-    const int centre_y = 300;
-    const int orbit_rx = 200;
-    const int orbit_ry = 65;
-    const int nucleus_r = 28;
-    const Colour orbit_blue = {30, 95, 200};
-    const Colour nucleus_fill = {235, 110, 35};
-    const Colour nucleus_outline = {130, 45, 10};
-    const double angles[3] = {0.0, 60.0, 120.0};
-    int passed = 1;
-
-    clear_canvas(background);
-    draw_atom(
-        centre_x, centre_y,
-        orbit_rx, orbit_ry, nucleus_r,
-        orbit_blue, nucleus_fill, nucleus_outline
-    );
-
-    if (!pixel_is(centre_x, centre_y, nucleus_fill)
-        || !pixel_is(centre_x + 12, centre_y + 12, nucleus_fill)
-        || !pixel_is(centre_x - 12, centre_y - 12, nucleus_fill)
-        || !pixel_is(centre_x + nucleus_r, centre_y, nucleus_outline)
-        || !pixel_is(centre_x - nucleus_r, centre_y, nucleus_outline)
-        || !pixel_is(centre_x, centre_y + nucleus_r, nucleus_outline)
-        || !pixel_is(centre_x, centre_y - nucleus_r, nucleus_outline))
-    {
-        passed = 0;
-    }
-
-    for (int i = 0; i < 3; i++)
-    {
-        if (!rotated_tip_drawn(
-                centre_x, centre_y, (double)orbit_rx, 0.0, angles[i], orbit_blue)
-            || !rotated_tip_drawn(
-                centre_x, centre_y, -(double)orbit_rx, 0.0, angles[i], orbit_blue)
-            || !rotated_tip_drawn(
-                centre_x, centre_y, 0.0, (double)orbit_ry, angles[i], orbit_blue)
-            || !rotated_tip_drawn(
-                centre_x, centre_y, 0.0, -(double)orbit_ry, angles[i], orbit_blue))
+        if (!colours_match(pixels[i], background))
         {
             passed = 0;
+            break;
         }
     }
 
-    save_canvas_bmp("atom_picture.bmp");
-    add_frame("Atom: 0, 60, 120 deg ellipses + filled nucleus");
     return passed;
 }
 
 int main(int argc, char **argv)
 {
-    const Colour white = {255, 255, 255};
-    const Colour black = {0, 0, 0};
     int skip_viewer = (argc > 1 && strcmp(argv[1], "--no-viewer") == 0);
     int assignment_passed;
-    int circle_passed;
-    int degenerate_passed;
-    int rotated_passed;
-    int atom_passed;
+    int circle_grid_passed;
+    int ellipse_grid_passed;
+    int equal_radii_passed;
+    int circle_raw_passed;
+    int raw_radii_passed;
+    int zero_radius_passed;
+    int negative_passed;
 
     init_canvas(white);
-    assignment_passed = test_assignment_ellipse(white, black);
-    circle_passed = test_circle_case(white, black);
-    degenerate_passed = test_zero_radius_cases(white, black);
-    rotated_passed = test_rotated_ellipse(white, black);
-    atom_passed = test_atom_scene(white);
 
-    printf("Assignment ellipse test: %s\n", assignment_passed ? "PASS" : "FAIL");
-    printf("Equal-radii circle test: %s\n", circle_passed ? "PASS" : "FAIL");
-    printf("Zero-radius tests: %s\n", degenerate_passed ? "PASS" : "FAIL");
-    printf("Rotated ellipse test: %s\n", rotated_passed ? "PASS" : "FAIL");
-    printf("Atom scene test: %s\n", atom_passed ? "PASS" : "FAIL");
+    assignment_passed = test_assignment_ellipse_grid(white);
+    circle_grid_passed = test_circle_grid(white);
+    ellipse_grid_passed = test_ellipse_grid(white);
+    equal_radii_passed = test_equal_radii_ellipse(white, black);
+    circle_raw_passed = test_midpoint_circle_raw(white, black);
+    raw_radii_passed = test_raw_radii(white, red, black);
+    zero_radius_passed = test_zero_radius_cases(white, black);
+    negative_passed = test_negative_radii_ignored(white);
 
-    if (!assignment_passed || !circle_passed || !degenerate_passed
-        || !rotated_passed || !atom_passed)
+    printf("Assignment ellipse on pixel grid: %s\n",
+           assignment_passed ? "PASS" : "FAIL");
+    printf("Midpoint circle with radii on pixel grid: %s\n",
+           circle_grid_passed ? "PASS" : "FAIL");
+    printf("Midpoint ellipse with radii on pixel grid: %s\n",
+           ellipse_grid_passed ? "PASS" : "FAIL");
+    printf("Equal-radii ellipse test: %s\n",
+           equal_radii_passed ? "PASS" : "FAIL");
+    printf("Midpoint circle raw test: %s\n",
+           circle_raw_passed ? "PASS" : "FAIL");
+    printf("Ellipse radii raw test: %s\n",
+           raw_radii_passed ? "PASS" : "FAIL");
+    printf("Zero-radius tests: %s\n",
+           zero_radius_passed ? "PASS" : "FAIL");
+    printf("Negative-radius tests: %s\n",
+           negative_passed ? "PASS" : "FAIL");
+
+    if (!assignment_passed || !circle_grid_passed || !ellipse_grid_passed
+        || !equal_radii_passed || !circle_raw_passed || !raw_radii_passed
+        || !zero_radius_passed || !negative_passed)
     {
         return 1;
     }
 
     if (!skip_viewer)
     {
-        show_frames("Task 2 - Ellipses");
+        show_frames("Task 2 - Circles and ellipses");
     }
 
     return 0;
