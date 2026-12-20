@@ -129,7 +129,8 @@ void save_canvas_bmp(const char *filename)
     unsigned char padding[3] = {0, 0, 0};
     int padding_size = row_size - WIDTH * 3;
 
-    for (int y = 0; y < HEIGHT; y++)
+    /* BMP stores rows bottom-up, so write the last (bottom) row first. */
+    for (int y = HEIGHT - 1; y >= 0; y--)
     {
         for (int x = 0; x < WIDTH; x++)
         {

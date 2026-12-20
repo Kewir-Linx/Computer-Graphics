@@ -205,8 +205,6 @@ static void on_zoom_key(int key)
     if (zoom_cy > 150.0) zoom_cy = 150.0;
 
     draw_two_viewports();
-    printf("Zoom window: x in [%.1f, %.1f], y in [%.1f, %.1f]\n",
-           zoom_cx - 25.0, zoom_cx + 25.0, zoom_cy - 50.0, zoom_cy + 50.0);
 }
 
 int main(void)

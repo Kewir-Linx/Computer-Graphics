@@ -1,0 +1,11 @@
+Assignment case rx=8, ry=6: p1 = -332
+BMP image saved successfully: midpoint_ellipse_8x6.bmp
+BMP image saved successfully: circle_special_case.bmp
+BMP image saved successfully: zero_radius_ellipses.bmp
+BMP image saved successfully: atom_picture.bmp
+Assignment ellipse test: PASS
+Equal-radii circle test: PASS
+Zero-radius tests: PASS
+Rotated ellipse test: PASS
+Atom scene test: PASS
+Showing 4 frame(s). Arrow keys or a mouse click change the frame; close the window (or press Esc) to continue.

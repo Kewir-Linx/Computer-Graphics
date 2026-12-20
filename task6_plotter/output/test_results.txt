@@ -1,0 +1,10 @@
+Task 6 - Chart plotter
+PASS: read 12 data rows from ../rainfall.txt
+PASS: data values are positive (JAN=8 ... DEC=9)
+PASS: x and y axes are drawn (3-pixel thick black lines)
+PASS: hatched bars (blue) and dashed line/markers (red) drawn
+PASS: all bar and line/marker pixels are clipped to the plot area
+PASS: point marker drawn at the first data point
+Tests passed: 6/6
+BMP image saved successfully: chart.bmp
+Read 12 values from ../rainfall.txt. Saved chart.bmp (600x600)
