@@ -1,16 +1,21 @@
 ROOT := ..
 include $(ROOT)/mk/common.mk
 
-LIB   := $(COMMON_LIB) $(T6_LIB)
+LIB   := $(COMMON_LIB)
 TESTS := $(BUILD)/task6_tests$(EXE)
+PLOTTER := $(BUILD)/plotter$(EXE)
+DATA := rainfall.txt
 
-all: $(TESTS)
+all: $(TESTS) $(PLOTTER)
 
 $(TESTS): $(call obj,$(LIB) tests/test_task6.c)
 	$(CC) $(CFLAGS) $(INCLUDES) $^ -o $@ $(LDLIBS)
 
-test: $(TESTS) | output
-	@cd output && ../$(TESTS) | tee test_results.txt
+$(PLOTTER): $(call obj,$(LIB) $(T6_LIB))
+	$(CC) $(CFLAGS) $(INCLUDES) $^ -o $@ $(LDLIBS) -lm
 
-run: $(TESTS) | output
-	@cd output && ../$(TESTS)
+test: $(TESTS) $(PLOTTER) | output
+	@cd output && ../$(TESTS) --no-viewer && ../$(PLOTTER) ../rainfall.txt chart.bmp
+
+run: $(TESTS) $(PLOTTER) | output
+	@cd output && ../$(TESTS) --no-viewer && ../$(PLOTTER) $(DATA) chart.bmp
