@@ -1505,4 +1505,17 @@ Step	Pixel		Decision Parameter
 51	(200, 130)		-10
 
 BRESENHAM LINE TEST
-Starting
+Starting point: (350, 200)
+Ending point: (350, 200)
+dx = 0, dy = 0
+Initial decision parameter = 0
+
+Step	Pixel		Decision Parameter
+1	(350, 200)		0
+
+Additional robustness tests completed!
+
+====================================
+ALL GRAPHICS TESTS COMPLETED!
+====================================
+Showing 8 frame(s). Arrow keys or a mouse click change the frame; close the window (or press Esc) to continue.
